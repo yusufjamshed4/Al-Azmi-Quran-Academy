@@ -1,0 +1,2010 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Al Azmi Quran Academy — Qur'an, Tajweed, Hifz, Tarjuma &amp; Tafseer</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Amiri:ital,wght@0,400;0,700;1,400&family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,600;1,9..144,400&family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&family=Noto+Nastaliq+Urdu:wght@400;600;700&display=swap"
+    rel="stylesheet"
+  />
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            cyanAbyss: '#041318',
+            cyanDeep: '#071d24',
+            cyanSurface: '#0b2832',
+            cyanGlow: '#00e5ff',
+            cyanBright: '#22d3ee',
+            goldMetal: '#f5c451',
+            goldWarm: '#eab308',
+            goldPale: '#fde68a',
+            ink: '#041318',
+            muted: '#8ab4c2'
+          },
+          fontFamily: {
+            sans: ['Inter', '-apple-system', 'BlinkMacSystemFont', 'sans-serif'],
+            serif: ['Fraunces', 'Georgia', 'serif'],
+            arabic: ['Amiri', 'Georgia', 'serif'],
+            urdu: ['Noto Nastaliq Urdu', 'Amiri', 'serif'],
+            mono: ['JetBrains Mono', 'monospace']
+          },
+          boxShadow: {
+            lux: '0 20px 48px -16px rgba(0, 229, 255, 0.14), 0 6px 18px -4px rgba(245, 196, 81, 0.14)',
+            float: '0 28px 64px -14px rgba(0, 0, 0, 0.65)'
+          }
+        }
+      }
+    };
+  </script>
+  <style>
+    :root {
+      --bg-page: #041318;
+      --bg-card: #0b2832;
+      --bg-tint: #071d24;
+      --text-primary: #f2fbff;
+      --text-secondary: #9ac2cf;
+      --border-soft: rgba(34, 211, 238, 0.22);
+      --accent-primary: #00e5ff;
+      --accent-gold: #f5c451;
+      --font-active: 'Fraunces', Georgia, serif;
+    }
+
+    body.modern-font-mode {
+      --font-active: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+    }
+
+    body.soft-cyan-mode {
+      --bg-page: #071d24;
+      --bg-card: #0e323e;
+      --bg-tint: #09242d;
+      --text-primary: #f7fdff;
+      --text-secondary: #b4d6e2;
+      --border-soft: rgba(245, 196, 81, 0.28);
+      --accent-primary: #22d3ee;
+      --accent-gold: #fde68a;
+    }
+
+    body {
+      background-color: var(--bg-page);
+      color: var(--text-primary);
+      font-family: var(--font-active);
+      overflow-x: clip;
+      transition: background-color 0.35s ease, color 0.35s ease;
+    }
+
+    .ui-sans {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+    }
+
+    .ui-serif {
+      font-family: 'Fraunces', Georgia, serif;
+    }
+
+    .arabic-calligraphy {
+      font-family: 'Amiri', Georgia, serif;
+      line-height: 1.95;
+    }
+
+    .urdu-nastaliq {
+      font-family: 'Noto Nastaliq Urdu', 'Amiri', serif;
+      direction: rtl;
+      line-height: 2.25;
+    }
+
+    .mono-code {
+      font-family: 'JetBrains Mono', monospace;
+    }
+
+    .card-surface {
+      background-color: var(--bg-card);
+      border-color: var(--border-soft);
+    }
+
+    .tint-surface {
+      background-color: var(--bg-tint);
+      border-color: var(--border-soft);
+    }
+
+    .goldencyan-cta {
+      background: linear-gradient(135deg, #00c8e6 0%, #0284c7 52%, #d99b16 100%);
+      color: #041318;
+      font-weight: 800;
+    }
+
+    .gold-cyan-text {
+      background: linear-gradient(90deg, #fde68a 0%, #f5c451 45%, #22d3ee 100%);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+    }
+
+    /* Animated specialization badge for teacher cards */
+    @keyframes specFloat {
+      0%, 100% { transform: translateY(0px) scale(1); }
+      50% { transform: translateY(-3px) scale(1.03); }
+    }
+
+    @keyframes specShimmer {
+      0% { background-position: 0% 50%; }
+      50% { background-position: 100% 50%; }
+      100% { background-position: 0% 50%; }
+    }
+
+    .spec-badge-anim {
+      background: linear-gradient(120deg, rgba(245, 196, 81, 0.2), rgba(0, 229, 255, 0.22), rgba(245, 196, 81, 0.2));
+      background-size: 220% 220%;
+      border: 1px solid rgba(245, 196, 81, 0.45);
+      animation: specFloat 3.2s ease-in-out infinite, specShimmer 5s ease infinite;
+    }
+
+    /* Smooth reveal */
+    .reveal-section {
+      opacity: 0;
+      transform: translateY(22px);
+      transition: opacity 0.7s cubic-bezier(0.22, 1, 0.36, 1), transform 0.7s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .reveal-section.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* Strict single-slot opening isolation: never overlap two phases */
+    .ceremony-stage-slot {
+      transition: opacity 0.35s ease, transform 0.35s ease;
+    }
+
+    .ceremony-stage-slot.is-hidden-slot {
+      display: none !important;
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+    }
+
+    @media print {
+      header, footer, #openingCeremonyOverlay, #enrollDrawer, #briefModal, #ambientCanvas {
+        display: none !important;
+      }
+      body {
+        background: #ffffff !important;
+        color: #000000 !important;
+      }
+    }
+  </style>
+</head>
+<body class="antialiased selection:bg-cyanGlow selection:text-cyanAbyss">
+  <!-- ===================================================================== -->
+  <!-- INTERACTIVE GOLDEN & CYAN BACKGROUND CANVAS                           -->
+  <!-- ===================================================================== -->
+  <canvas
+    id="ambientCanvas"
+    aria-hidden="true"
+    class="fixed inset-0 w-full h-full pointer-events-none z-0 opacity-85"
+  ></canvas>
+
+  <!-- ===================================================================== -->
+  <!-- SINGLE-SLOT OPENING STAGE: 1) ARABIC WELCOME -> 2) A'UDHU -> 3) BISMILLAH -->
+  <!-- ===================================================================== -->
+  <div
+    id="openingCeremonyOverlay"
+    role="dialog"
+    aria-modal="true"
+    aria-label="Opening Welcome, A'udhu billah and Bismillah"
+    class="fixed inset-0 z-50 flex flex-col items-center justify-center px-4 sm:px-8 text-white transition-opacity duration-500"
+    style="background: radial-gradient(circle at 50% 18%, #0d3644 0%, #051820 62%, #020c10 100%);"
+  >
+    <!-- Top Controls: Current Phase Pill + Skip / Enter Academy -->
+    <div class="w-full max-w-4xl flex items-center justify-between gap-3 mb-6 ui-sans">
+      <span id="ceremonyStepPill" class="px-3.5 py-1.5 rounded-full bg-cyanSurface/90 border border-goldMetal/45 text-xs mono-code text-goldPale">
+        Phase 1 / 3 · Welcome
+      </span>
+      <button
+        id="skipIntroBtn"
+        type="button"
+        class="px-4 py-1.5 rounded-full bg-white/10 hover:bg-white/20 border border-cyanBright/40 text-xs font-semibold text-cyanBright transition"
+      >
+        Skip / Enter Academy →
+      </button>
+    </div>
+
+    <!-- Single Centered Non-Overlapping Stage Card -->
+    <div class="w-full max-w-2xl rounded-3xl bg-cyanSurface/85 border border-goldMetal/35 backdrop-blur-md p-6 sm:p-10 shadow-float text-center">
+      <!-- Academy Emblem -->
+      <div class="mx-auto w-14 h-14 sm:w-16 sm:h-16 rounded-2xl bg-cyanDeep border border-goldMetal/50 flex items-center justify-center mb-5">
+        <svg class="w-10 h-10" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <path d="M32 6L38.2 14.6L48.8 14.2L48.8 24.8L57.4 31L48.8 37.2L48.8 47.8L38.2 47.4L32 56L25.8 47.4L15.2 47.8L15.2 37.2L6.6 31L15.2 24.8L15.2 14.2L25.8 14.6L32 6Z" stroke="#f5c451" stroke-width="2.4" fill="rgba(0,229,255,0.14)"/>
+          <path d="M20 44V28C20 21.373 25.373 16 32 16C38.627 16 44 21.373 44 28V44" stroke="#22d3ee" stroke-width="2.5" stroke-linecap="round"/>
+          <circle cx="32" cy="28" r="4" fill="#fde68a"/>
+        </svg>
+      </div>
+
+      <!-- Single Dynamic Slot (Only ONE phase rendered at a time) -->
+      <div id="ceremonyActiveSlot" class="ceremony-stage-slot min-h-[210px] flex flex-col items-center justify-center space-y-3">
+        <!-- Populated strictly one phase at a time by renderCeremonyPhase() -->
+      </div>
+
+      <!-- Phase Progress Bar -->
+      <div class="max-w-xs mx-auto mt-6">
+        <div class="w-full h-1.5 rounded-full bg-white/15 overflow-hidden">
+          <div id="ceremonyProgressBar" class="h-full bg-gradient-to-r from-goldMetal to-cyanGlow transition-all duration-300" style="width: 33%;"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- STICKY TOP NAVIGATION BAR WITH ACADEMY SVG LOGO                     -->
+  <!-- ===================================================================== -->
+  <header id="top" class="sticky top-0 z-30 backdrop-blur-md bg-[var(--bg-page)]/88 border-b border-[var(--border-soft)] ui-sans">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-10 h-16 flex items-center justify-between gap-2">
+      <!-- Academy SVG Logo + Title -->
+      <a href="#top" class="flex items-center gap-2.5 shrink-0 group">
+        <span class="w-9 h-9 rounded-xl bg-cyanSurface text-goldPale border border-goldMetal/45 flex items-center justify-center shadow-sm group-hover:scale-105 transition-transform">
+          <svg class="w-6 h-6" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M32 6L38.2 14.6L48.8 14.2L48.8 24.8L57.4 31L48.8 37.2L48.8 47.8L38.2 47.4L32 56L25.8 47.4L15.2 47.8L15.2 37.2L6.6 31L15.2 24.8L15.2 14.2L25.8 14.6L32 6Z" stroke="#f5c451" stroke-width="2.4" fill="rgba(0,229,255,0.15)"/>
+            <path d="M20 44V28C20 21.373 25.373 16 32 16C38.627 16 44 21.373 44 28V44" stroke="#22d3ee" stroke-width="2.5" stroke-linecap="round"/>
+            <circle cx="32" cy="28" r="4" fill="#fde68a"/>
+          </svg>
+        </span>
+        <div class="leading-tight">
+          <span class="block text-xs sm:text-sm font-extrabold tracking-tight">Al Azmi Quran Academy</span>
+          <span class="hidden md:block text-[11px] text-[var(--text-secondary)]">Qur'an · Tajweed · Hifz · Tarjuma &amp; Tafseer</span>
+        </div>
+      </a>
+
+      <!-- Navigation Links -->
+      <nav aria-label="Main Navigation" class="hidden lg:flex items-center gap-1 rounded-full tint-surface border p-1 text-xs font-medium">
+        <a href="#about" class="px-3 py-1.5 rounded-full hover:bg-[var(--bg-card)] transition">About</a>
+        <a href="#teachers" class="px-3 py-1.5 rounded-full hover:bg-[var(--bg-card)] transition">Teachers</a>
+        <a href="#courses" class="px-3 py-1.5 rounded-full hover:bg-[var(--bg-card)] transition">Courses</a>
+        <a href="#portals" class="px-3 py-1.5 rounded-full hover:bg-[var(--bg-card)] transition">Portals</a>
+        <a href="#faq" class="px-3 py-1.5 rounded-full hover:bg-[var(--bg-card)] transition">FAQ</a>
+        <a href="#contact" class="px-3 py-1.5 rounded-full hover:bg-[var(--bg-card)] transition">Contact</a>
+      </nav>
+
+      <!-- Right Controls: Replay Opening, Font Switcher, Theme Shade, Enroll -->
+      <div class="flex items-center gap-1.5 sm:gap-2 shrink-0">
+        <button
+          id="replayOpeningBtn"
+          type="button"
+          title="Replay Welcome -> A'udhu -> Bismillah opening"
+          class="hidden sm:inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full tint-surface border text-xs font-semibold hover:border-cyanBright transition"
+        >
+          <span>↻ Opening</span>
+        </button>
+        <button
+          id="fontToggleBtn"
+          type="button"
+          title="Switch font style (Editorial Serif / Modern Sans)"
+          class="hidden md:inline-flex items-center gap-1 px-3 py-1.5 rounded-full tint-surface border text-xs font-semibold hover:border-cyanBright transition"
+        >
+          <span id="fontModeLabel">Font: Serif</span>
+        </button>
+        <button
+          id="nightToggleBtn"
+          type="button"
+          aria-label="Toggle golden-cyan tone"
+          title="Switch golden-cyan depth tone"
+          class="w-9 h-9 rounded-full tint-surface border flex items-center justify-center text-goldPale hover:scale-105 active:scale-95 transition"
+        >
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <circle cx="12" cy="12" r="4"/>
+            <path d="M12 2v2m0 16v2M4.93 4.93l1.41 1.41m11.32 11.32l1.41 1.41M2 12h2m16 0h2M4.93 19.07l1.41-1.41m11.32-11.32l1.41-1.41"/>
+          </svg>
+        </button>
+        <a
+          href="#contact"
+          class="inline-flex items-center gap-1.5 px-3.5 sm:px-4 py-2 rounded-full goldencyan-cta text-xs hover:opacity-95 active:scale-[0.98] transition shadow-sm"
+        >
+          <span>Enroll Now</span>
+          <span>→</span>
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <main class="relative z-10">
+    <!-- ===================================================================== -->
+    <!-- HERO SECTION                                                          -->
+    <!-- ===================================================================== -->
+    <section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-10 pt-6 pb-10 sm:pt-9 sm:pb-14">
+      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-6 ui-sans">
+        <div class="inline-flex items-center gap-2.5 text-xs sm:text-sm font-medium">
+          <span class="w-2.5 h-2.5 rounded-full bg-cyanGlow animate-pulse shrink-0"></span>
+          <span>
+            <strong>Admissions &amp; Live Batches Open</strong> · Tajweed, Nazra, Hifz, Tarjuma &amp; Tafseer
+          </span>
+        </div>
+
+        <button
+          id="openBriefBtn"
+          type="button"
+          class="self-start sm:self-auto inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full card-surface border text-xs font-semibold hover:border-cyanBright transition shadow-lux"
+        >
+          <span class="px-1.5 py-0.5 rounded-full goldencyan-cta text-[10px] mono-code">0:30</span>
+          <span>Short on time? The 30-second version</span>
+          <span>→</span>
+        </button>
+      </div>
+
+      <!-- Display Hero Title + Logo Badge -->
+      <div class="border-b border-[var(--border-soft)] pb-7 sm:pb-10 flex flex-col md:flex-row md:items-end justify-between gap-6">
+        <div>
+          <p class="text-xs ui-sans uppercase tracking-[0.2em] text-goldPale mb-2">
+            أكاديمية الأزمي للقرآن الكريم
+          </p>
+          <h1 class="text-4xl sm:text-6xl lg:text-7xl font-extrabold tracking-tight leading-[0.96]">
+            Al Azmi <span class="italic font-normal gold-cyan-text">Quran</span> Academy
+          </h1>
+        </div>
+
+        <div class="flex items-center gap-3 card-surface border rounded-2xl px-4 py-3 shadow-lux shrink-0">
+          <div class="w-11 h-11 rounded-xl bg-cyanAbyss text-goldPale border border-goldMetal/40 flex items-center justify-center shrink-0">
+            <svg class="w-7 h-7" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <path d="M32 6L38.2 14.6L48.8 14.2L48.8 24.8L57.4 31L48.8 37.2L48.8 47.8L38.2 47.4L32 56L25.8 47.4L15.2 47.8L15.2 37.2L6.6 31L15.2 24.8L15.2 14.2L25.8 14.6L32 6Z" stroke="#f5c451" stroke-width="2.4" fill="rgba(0,229,255,0.16)"/>
+              <path d="M20 44V28C20 21.373 25.373 16 32 16C38.627 16 44 21.373 44 28V44" stroke="#22d3ee" stroke-width="2.5" stroke-linecap="round"/>
+              <circle cx="32" cy="28" r="4" fill="#fde68a"/>
+            </svg>
+          </div>
+          <div class="ui-sans">
+            <div class="text-xs font-extrabold text-goldPale">Al Azmi Emblem</div>
+            <div class="text-[11px] text-[var(--text-secondary)]">Golden &amp; Cyan Mihrab Geometry</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Hero Summary Strip -->
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 pt-6 items-start">
+        <div class="lg:col-span-5">
+          <p class="text-lg sm:text-xl font-bold leading-snug">
+            Clear, structured Qur'anic &amp; Islamic education with live classes, shared PPTs/notes, and dedicated portals.
+          </p>
+        </div>
+        <div class="lg:col-span-7 text-sm sm:text-[15px] text-[var(--text-secondary)] leading-relaxed">
+          From Qaida &amp; Nazra fluency and Makharij/Tajweed precision to Hifz revision and Tarjuma &amp; Tafseer—every learner gets step-by-step guidance, attendance &amp; study-minute tracking, exam results, and direct support.
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- HADITH OF THE DAY (HADITH ON TOP + GOLDEN-CYAN INNER CANVAS)        -->
+    <!-- ===================================================================== -->
+    <section id="hadith" aria-label="Hadith of the Day" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-10 pb-12 sm:pb-16">
+      <div class="card-surface border rounded-3xl overflow-hidden shadow-lux">
+        <!-- TOP AREA: HADITH TEXT (ARABIC + TRANSLITERATION + URDU + MEANING) -->
+        <div class="p-6 sm:p-8 border-b border-[var(--border-soft)]">
+          <div class="flex flex-wrap items-center justify-between gap-3 mb-5 ui-sans">
+            <div class="flex items-center gap-2.5">
+              <span class="w-2.5 h-2.5 rounded-full bg-goldMetal"></span>
+              <span class="text-xs mono-code uppercase tracking-wider font-bold text-goldPale">Hadith of the Day · حدیثِ نبوی ﷺ</span>
+              <span id="hadithRefPill" class="text-xs px-3 py-0.5 rounded-full tint-surface border font-semibold text-cyanBright">
+                Sahih al-Bukhari · 5027
+              </span>
+            </div>
+
+            <div class="flex items-center gap-2">
+              <span id="hadithCounterPill" class="text-xs mono-code text-[var(--text-secondary)]">1 / 4</span>
+              <button
+                id="prevHadithBtn"
+                type="button"
+                class="px-3.5 py-1.5 rounded-full tint-surface border text-xs font-semibold hover:border-cyanBright transition"
+              >
+                ← Prev
+              </button>
+              <button
+                id="nextHadithBtn"
+                type="button"
+                class="px-3.5 py-1.5 rounded-full goldencyan-cta text-xs hover:opacity-95 transition"
+              >
+                Next Hadith →
+              </button>
+            </div>
+          </div>
+
+          <!-- Hadith Placed Prominently at the Top -->
+          <div class="space-y-3.5">
+            <p id="hadithArabicDisplay" class="arabic-calligraphy text-3xl sm:text-5xl font-bold text-right text-goldPale" dir="rtl">
+              خَيْرُكُمْ مَنْ تَعَلَّمَ الْقُرْآنَ وَعَلَّمَهُ
+            </p>
+            <p id="hadithTranslitDisplay" class="ui-sans text-xs sm:text-sm italic text-cyanBright">
+              Khayrukum man ta'allamal-Qur'ana wa 'allamahu
+            </p>
+            <p id="hadithUrduDisplay" class="urdu-nastaliq text-xl sm:text-2xl font-semibold text-white">
+              تم میں سب سے بہتر وہ شخص ہے جو قرآن سیکھے اور سکھائے۔
+            </p>
+            <p id="hadithMeaningDisplay" class="ui-sans text-sm sm:text-base text-[var(--text-secondary)] leading-relaxed">
+              "The best among you are those who learn the Qur'an and teach it."
+            </p>
+          </div>
+        </div>
+
+        <!-- INSIDE ANIMATION AREA: GOLDEN & CYAN CANVAS RUNNING INSIDE CARD -->
+        <div class="relative h-28 sm:h-32 bg-cyanAbyss overflow-hidden">
+          <canvas id="hadithInnerCanvas" class="w-full h-full block"></canvas>
+          <div class="absolute inset-0 pointer-events-none flex items-center justify-between px-5 sm:px-8 ui-sans text-white">
+            <span class="text-xs mono-code uppercase tracking-widest text-goldPale">
+              ✦ Golden &amp; Cyan Inner Canvas · نور و حرکت
+            </span>
+            <span class="text-xs text-cyanBright hidden sm:inline">
+              Al Azmi Quran Academy · Daily Reflection
+            </span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- ANIMATED COUNTERS: 0 TO 1,000 STUDENTS ENROLLED & 100+ ALUMNI       -->
+    <!-- ===================================================================== -->
+    <section id="counters" aria-label="Academy Enrollment and Alumni Counters" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-10 pb-14 sm:pb-20 reveal-section">
+      <div class="card-surface border rounded-3xl p-6 sm:p-8 shadow-lux">
+        <div class="flex flex-wrap items-center justify-between gap-3 mb-6 ui-sans">
+          <div>
+            <span class="text-xs mono-code uppercase tracking-widest text-cyanBright">
+              Academy Growth Counters
+            </span>
+            <h2 class="text-2xl sm:text-3xl font-extrabold tracking-tight mt-0.5">
+              Learners &amp; Graduates Across Batches
+            </h2>
+          </div>
+          <button
+            id="replayCountersBtn"
+            type="button"
+            class="px-3.5 py-1.5 rounded-full tint-surface border text-xs font-semibold hover:border-goldMetal transition"
+          >
+            ↻ Replay Counter (0 → 1,000)
+          </button>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-5 ui-sans">
+          <!-- Counter 1: 0 -> 1,000 Students Enrolled -->
+          <div class="p-6 rounded-2xl tint-surface border text-center">
+            <div class="text-4xl sm:text-6xl font-black tracking-tight text-cyanGlow">
+              <span id="studentsCounterVal">0</span>
+            </div>
+            <div class="text-sm font-extrabold mt-2">Students Enrolled</div>
+            <p class="text-xs text-[var(--text-secondary)] mt-1">
+              Animated growth from 0 to 1,000 learners
+            </p>
+          </div>
+
+          <!-- Counter 2: 100+ Alumni -->
+          <div class="p-6 rounded-2xl tint-surface border text-center">
+            <div class="text-4xl sm:text-6xl font-black tracking-tight text-goldMetal">
+              <span id="alumniCounterVal">0</span>+
+            </div>
+            <div class="text-sm font-extrabold mt-2">Alumni</div>
+            <p class="text-xs text-[var(--text-secondary)] mt-1">
+              Graduates in Nazra, Tajweed, Hifz &amp; Tarjuma
+            </p>
+          </div>
+
+          <!-- Counter 3: Active Courses & Portals -->
+          <div class="p-6 rounded-2xl tint-surface border text-center">
+            <div class="text-4xl sm:text-6xl font-black tracking-tight text-goldPale">
+              <span id="coursesCounterVal">0</span>+
+            </div>
+            <div class="text-sm font-extrabold mt-2">Structured Tracks &amp; Batches</div>
+            <p class="text-xs text-[var(--text-secondary)] mt-1">
+              Live Jitsi sessions, shared PPTs &amp; 3 portals
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- ABOUT SECTION                                                         -->
+    <!-- ===================================================================== -->
+    <section id="about" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-10 py-14 sm:py-20 border-t border-[var(--border-soft)] reveal-section">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+        <div class="lg:col-span-5 space-y-4">
+          <p class="text-xs mono-code uppercase tracking-widest text-goldPale">
+            01 · About Al Azmi Quran Academy
+          </p>
+          <h2 class="text-3xl sm:text-5xl font-extrabold tracking-tight leading-[1.05]">
+            Aasan, structured aur yaqeen-bakhsh Qur'ani taleem.
+          </h2>
+          <p class="text-sm sm:text-base ui-sans text-[var(--text-secondary)] leading-relaxed">
+            Al Azmi Quran Academy is built to make Qur'an recitation, Tajweed, Hifz, and Tarjuma &amp; Tafseer simple, consistent, and accessible—combining traditional clarity with modern live classrooms and study tools.
+          </p>
+        </div>
+
+        <div class="lg:col-span-7 grid grid-cols-1 sm:grid-cols-2 gap-4 ui-sans">
+          <div class="card-surface border rounded-3xl p-6 shadow-lux space-y-2">
+            <span class="text-[11px] mono-code uppercase text-cyanBright font-bold">Mission</span>
+            <h3 class="text-lg font-extrabold">Clear &amp; Step-by-Step Learning</h3>
+            <p class="text-sm text-[var(--text-secondary)] leading-relaxed">
+              Teach every student from foundational letters to confident recitation and meaning without overwhelming jargon.
+            </p>
+          </div>
+
+          <div class="card-surface border rounded-3xl p-6 shadow-lux space-y-2">
+            <span class="text-[11px] mono-code uppercase text-goldMetal font-bold">Vision</span>
+            <h3 class="text-lg font-extrabold">Lasting Bond With the Qur'an</h3>
+            <p class="text-sm text-[var(--text-secondary)] leading-relaxed">
+              Cultivate lifelong recitation habits, accurate pronunciation (Makharij &amp; Tajweed), and practical understanding.
+            </p>
+          </div>
+
+          <div class="card-surface border rounded-3xl p-6 shadow-lux space-y-2">
+            <span class="text-[11px] mono-code uppercase text-cyanBright font-bold">Method</span>
+            <h3 class="text-lg font-extrabold">Live Class + PPTs + Tracking</h3>
+            <p class="text-sm text-[var(--text-secondary)] leading-relaxed">
+              Every session pairs live instruction with shared slide decks/notes, attendance, study minutes, and exam results.
+            </p>
+          </div>
+
+          <div class="card-surface border rounded-3xl p-6 shadow-lux space-y-2">
+            <span class="text-[11px] mono-code uppercase text-goldMetal font-bold">Inclusivity</span>
+            <h3 class="text-lg font-extrabold">Children, Youth &amp; Adults</h3>
+            <p class="text-sm text-[var(--text-secondary)] leading-relaxed">
+              Morning, evening, and weekend batches paced respectfully for school students, college learners, and working adults.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- DEDICATED TEACHERS SECTION (PHOTOS + ANIMATED SUBJECT SPECIALIZATION)  -->
+    <!-- ===================================================================== -->
+    <section id="teachers" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-10 py-14 sm:py-20 border-t border-[var(--border-soft)] reveal-section">
+      <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-10">
+        <div>
+          <p class="text-xs mono-code uppercase tracking-widest text-[var(--text-secondary)] mb-2">
+            02 · Dedicated Teachers &amp; Specialists
+          </p>
+          <h2 class="text-3xl sm:text-5xl font-extrabold tracking-tight leading-[1.05]">
+            Meet our dedicated teachers.
+          </h2>
+          <p class="mt-2 text-sm sm:text-base ui-sans text-[var(--text-secondary)] max-w-xl">
+            Each teacher brings focused subject mastery with animated specialization highlights across Tajweed, Nazra, Hifz, and Tarjuma &amp; Tafseer.
+          </p>
+        </div>
+
+        <div id="teacherFilterGroup" class="flex flex-wrap gap-1.5 ui-sans">
+          <!-- Populated via JS -->
+        </div>
+      </div>
+
+      <div id="teachersShowcaseGrid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 ui-sans">
+        <!-- Populated via JS -->
+      </div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- COURSES SHOWCASE (NAME, LEVEL, TIMING, SYLLABUS, FEE & ENROLLMENT)   -->
+    <!-- ===================================================================== -->
+    <section id="courses" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-10 py-14 sm:py-20 border-t border-[var(--border-soft)] reveal-section">
+      <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-8">
+        <div>
+          <p class="text-xs mono-code uppercase tracking-widest text-[var(--text-secondary)] mb-2">
+            03 · Courses &amp; Curriculum Tracks
+          </p>
+          <h2 class="text-3xl sm:text-5xl font-extrabold tracking-tight leading-[1.05]">
+            Dedicated courses with clear structure.
+          </h2>
+        </div>
+
+        <div id="courseCategoryGroup" class="flex flex-wrap gap-1.5 ui-sans">
+          <!-- Populated via JS -->
+        </div>
+      </div>
+
+      <div id="coursesShowcaseGrid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 ui-sans">
+        <!-- Populated via JS -->
+      </div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- PORTALS SECTION: STUDENT, TEACHER & ADMIN PORTALS                     -->
+    <!-- ===================================================================== -->
+    <section id="portals" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-10 py-14 sm:py-20 border-t border-[var(--border-soft)] reveal-section ui-sans">
+      <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-8">
+        <div>
+          <p class="text-xs mono-code uppercase tracking-widest text-[var(--text-secondary)] mb-2">
+            04 · Academy Portals
+          </p>
+          <h2 class="text-3xl sm:text-5xl font-extrabold tracking-tight leading-[1.05]">
+            Student, Teacher &amp; Admin Portals.
+          </h2>
+          <p class="mt-2 text-sm sm:text-base text-[var(--text-secondary)] max-w-2xl">
+            Register/login as a student, launch Jitsi live classes &amp; share PPTs/notes as a teacher, or manage courses, notices &amp; Hadith as an admin.
+          </p>
+        </div>
+
+        <div class="flex flex-wrap gap-2">
+          <button type="button" data-role-tab="student" class="role-switch-btn px-4 py-2 rounded-full bg-emeraldMid text-white text-xs font-bold">
+            Student Portal
+          </button>
+          <button type="button" data-role-tab="teacher" class="role-switch-btn px-4 py-2 rounded-full tint-surface border text-xs font-semibold">
+            Teacher Portal
+          </button>
+          <button type="button" data-role-tab="admin" class="role-switch-btn px-4 py-2 rounded-full tint-surface border text-xs font-semibold">
+            Admin Portal
+          </button>
+        </div>
+      </div>
+
+      <div class="card-surface border rounded-3xl p-6 sm:p-8 shadow-lux">
+        <!-- STUDENT PORTAL -->
+        <div id="panelStudent" class="space-y-6">
+          <div class="p-4 rounded-2xl tint-surface border flex flex-col md:flex-row md:items-center justify-between gap-4">
+            <div>
+              <div id="studentGreeting" class="text-sm font-extrabold">
+                Student: Amina Khatoon (Roll: AZM-204)
+              </div>
+              <div id="studentBatchInfo" class="text-xs text-[var(--text-secondary)]">
+                Courses: Tajweed &amp; Makharij Mastery · Qur'an Tarjuma &amp; Tafseer
+              </div>
+            </div>
+
+            <form id="studentAuthForm" class="flex flex-wrap items-center gap-2">
+              <input
+                id="studentRegisterInput"
+                type="text"
+                placeholder="Student name to login / register"
+                class="px-3.5 py-1.5 rounded-full card-surface border text-xs focus:outline-none focus:border-emeraldMid"
+              />
+              <button type="submit" class="px-4 py-1.5 rounded-full bg-emeraldMid text-white text-xs font-semibold">
+                Login / Register
+              </button>
+            </form>
+          </div>
+
+          <!-- Student Metrics -->
+          <div class="grid grid-cols-2 lg:grid-cols-4 gap-4">
+            <div class="p-4 rounded-2xl tint-surface border">
+              <span class="text-[10px] mono-code uppercase text-[var(--text-secondary)]">Attended Classes</span>
+              <div id="stAttendedVal" class="text-2xl sm:text-3xl font-black mt-1">26 / 28</div>
+              <span class="text-xs text-emeraldBright font-semibold">92.8% Attendance</span>
+            </div>
+            <div class="p-4 rounded-2xl tint-surface border">
+              <span class="text-[10px] mono-code uppercase text-[var(--text-secondary)]">Study Minutes</span>
+              <div id="stMinutesVal" class="text-2xl sm:text-3xl font-black mt-1">1,290 min</div>
+              <button id="stAddMinutesBtn" type="button" class="text-[11px] font-bold underline mt-0.5">
+                + Add 15 min study
+              </button>
+            </div>
+            <div class="p-4 rounded-2xl tint-surface border">
+              <span class="text-[10px] mono-code uppercase text-[var(--text-secondary)]">Exam Marks</span>
+              <div id="stMarksVal" class="text-2xl sm:text-3xl font-black mt-1">94 / 100</div>
+              <span class="text-xs text-[var(--text-secondary)]">Term Assessment</span>
+            </div>
+            <div class="p-4 rounded-2xl tint-surface border">
+              <span class="text-[10px] mono-code uppercase text-[var(--text-secondary)]">Result Announcement</span>
+              <div id="stResultVal" class="text-lg sm:text-xl font-black mt-1 text-emeraldBright">Passed · Distinction</div>
+              <span class="text-xs text-[var(--text-secondary)]">Official Result</span>
+            </div>
+          </div>
+
+          <!-- Live Class (Jitsi) + Files/PPTs + Notices -->
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+            <div class="lg:col-span-7 p-5 rounded-2xl tint-surface border space-y-4">
+              <div class="flex flex-wrap items-center justify-between gap-2">
+                <div>
+                  <span class="text-[10px] mono-code uppercase text-emeraldBright font-bold">● LIVE CLASS (JITSI MEET)</span>
+                  <h3 class="text-lg font-extrabold">Al-Azmi-Live-Classroom</h3>
+                </div>
+                <div class="flex gap-2">
+                  <button id="toggleLiveJitsiBtn" type="button" class="px-3.5 py-1.5 rounded-full bg-emeraldMid text-white text-xs font-semibold">
+                    Start / Join Live Class
+                  </button>
+                  <a
+                    href="https://meet.jit.si/AlAzmiQuranAcademyClassroom"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    class="px-3 py-1.5 rounded-full card-surface border text-xs font-semibold"
+                  >
+                    New Tab ↗
+                  </a>
+                </div>
+              </div>
+
+              <div id="liveJitsiBox" class="rounded-2xl border border-[var(--border-soft)] card-surface p-5 text-center space-y-1.5">
+                <p class="text-sm font-bold">Live Class &amp; Screen/PPT Explanation Ready</p>
+                <p class="text-xs text-[var(--text-secondary)]">
+                  Click "Start / Join Live Class" to open the embedded Jitsi classroom with audio, video, and screen sharing.
+                </p>
+              </div>
+
+              <div>
+                <h4 class="text-xs mono-code uppercase font-bold text-[var(--text-secondary)] mb-2">
+                  Post-Class PPTs &amp; Study Files
+                </h4>
+                <div id="studentFilesList" class="space-y-2">
+                  <!-- Populated via JS -->
+                </div>
+              </div>
+            </div>
+
+            <div class="lg:col-span-5 space-y-4">
+              <div class="p-5 rounded-2xl tint-surface border">
+                <h4 class="text-sm font-extrabold mb-2">Enrolled Courses</h4>
+                <ul id="studentCourseList" class="space-y-2 text-xs sm:text-sm">
+                  <!-- Populated via JS -->
+                </ul>
+              </div>
+              <div class="p-5 rounded-2xl tint-surface border">
+                <h4 class="text-sm font-extrabold mb-2">Notice Board</h4>
+                <div id="studentNoticeList" class="space-y-2 text-xs">
+                  <!-- Populated via JS -->
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- TEACHER PORTAL -->
+        <div id="panelTeacher" class="hidden space-y-6">
+          <div class="p-4 rounded-2xl tint-surface border flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+            <div>
+              <span class="text-[10px] mono-code uppercase text-[var(--text-secondary)]">TEACHER PORTAL</span>
+              <h3 class="text-lg font-extrabold">Teacher Login &amp; Classroom Controls</h3>
+            </div>
+            <div class="flex flex-wrap gap-2">
+              <button id="teacherLaunchLiveBtn" type="button" class="px-4 py-2 rounded-full bg-emeraldMid text-white text-xs font-semibold">
+                Start Live Class &amp; Screen Share
+              </button>
+              <button id="teacherQuickPptBtn" type="button" class="px-4 py-2 rounded-full card-surface border text-xs font-semibold">
+                + Upload Class PPT / Notes
+              </button>
+            </div>
+          </div>
+
+          <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+            <form id="teacherResultForm" class="p-5 rounded-2xl tint-surface border space-y-3">
+              <h4 class="text-base font-extrabold">Publish Exam Marks &amp; Result</h4>
+              <input
+                id="tResultStudent"
+                type="text"
+                required
+                placeholder="Student name"
+                class="w-full px-3.5 py-2 rounded-xl card-surface border text-xs sm:text-sm"
+              />
+              <div class="grid grid-cols-2 gap-3">
+                <input
+                  id="tResultMarks"
+                  type="text"
+                  required
+                  placeholder="Marks (e.g., 96 / 100)"
+                  class="w-full px-3.5 py-2 rounded-xl card-surface border text-xs sm:text-sm"
+                />
+                <input
+                  id="tResultStatus"
+                  type="text"
+                  required
+                  placeholder="Result (e.g., Passed · Grade A+)"
+                  class="w-full px-3.5 py-2 rounded-xl card-surface border text-xs sm:text-sm"
+                />
+              </div>
+              <button type="submit" class="px-4 py-2 rounded-full bg-emeraldMid text-white text-xs font-semibold">
+                Publish Exam Result
+              </button>
+              <p id="tResultFeedback" class="text-xs font-semibold text-emeraldBright h-4"></p>
+            </form>
+
+            <form id="teacherBatchNoticeForm" class="p-5 rounded-2xl tint-surface border space-y-3">
+              <h4 class="text-base font-extrabold">Share PPT / File &amp; Batch Notice</h4>
+              <input
+                id="tFileTitle"
+                type="text"
+                placeholder="PPT / File title (e.g., Makharij & Noon Sakin Slides.pdf)"
+                class="w-full px-3.5 py-2 rounded-xl card-surface border text-xs sm:text-sm"
+              />
+              <textarea
+                id="tNoticeText"
+                rows="2"
+                required
+                placeholder="Batch notice for students..."
+                class="w-full px-3.5 py-2 rounded-xl card-surface border text-xs sm:text-sm"
+              ></textarea>
+              <button type="submit" class="px-4 py-2 rounded-full bg-emeraldMid text-white text-xs font-semibold">
+                Post to Batch
+              </button>
+            </form>
+          </div>
+        </div>
+
+        <!-- ADMIN PORTAL -->
+        <div id="panelAdmin" class="hidden space-y-6">
+          <div class="grid grid-cols-2 lg:grid-cols-4 gap-4">
+            <div class="p-4 rounded-2xl tint-surface border">
+              <span class="text-[10px] mono-code uppercase text-[var(--text-secondary)]">Enrolled Target</span>
+              <div class="text-2xl sm:text-3xl font-black mt-1">1,000</div>
+            </div>
+            <div class="p-4 rounded-2xl tint-surface border">
+              <span class="text-[10px] mono-code uppercase text-[var(--text-secondary)]">Alumni</span>
+              <div class="text-2xl sm:text-3xl font-black mt-1">100+</div>
+            </div>
+            <div class="p-4 rounded-2xl tint-surface border">
+              <span class="text-[10px] mono-code uppercase text-[var(--text-secondary)]">Dedicated Teachers</span>
+              <div id="admTeacherCount" class="text-2xl sm:text-3xl font-black mt-1">4</div>
+            </div>
+            <div class="p-4 rounded-2xl tint-surface border">
+              <span class="text-[10px] mono-code uppercase text-[var(--text-secondary)]">Courses</span>
+              <div id="admCourseCount" class="text-2xl sm:text-3xl font-black mt-1">6</div>
+            </div>
+          </div>
+
+          <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+            <form id="adminCourseForm" class="p-5 rounded-2xl tint-surface border space-y-3">
+              <h4 class="text-base font-extrabold">Add New Course</h4>
+              <input
+                id="admCourseName"
+                type="text"
+                required
+                placeholder="Course name (e.g., Qur'anic Arabic & Grammar)"
+                class="w-full px-3.5 py-2 rounded-xl card-surface border text-xs sm:text-sm"
+              />
+              <div class="grid grid-cols-2 gap-3">
+                <input
+                  id="admCourseTiming"
+                  type="text"
+                  required
+                  placeholder="Timing (e.g., Mon–Thu · 5:30 PM)"
+                  class="w-full px-3.5 py-2 rounded-xl card-surface border text-xs sm:text-sm"
+                />
+                <input
+                  id="admCourseFee"
+                  type="text"
+                  required
+                  placeholder="Fee (e.g., ₹600 / month)"
+                  class="w-full px-3.5 py-2 rounded-xl card-surface border text-xs sm:text-sm"
+                />
+              </div>
+              <button type="submit" class="px-4 py-2 rounded-full bg-emeraldMid text-white text-xs font-semibold">
+                + Add Course
+              </button>
+              <p id="admCourseStatus" class="text-xs font-semibold text-emeraldBright h-4"></p>
+            </form>
+
+            <form id="adminGlobalNoticeForm" class="p-5 rounded-2xl tint-surface border space-y-3">
+              <h4 class="text-base font-extrabold">Update Global Notice</h4>
+              <input
+                id="admGlobalNoticeInput"
+                type="text"
+                required
+                placeholder="Global announcement for all students & teachers..."
+                class="w-full px-3.5 py-2 rounded-xl card-surface border text-xs sm:text-sm"
+              />
+              <p class="text-xs text-[var(--text-secondary)]">
+                Payment details &amp; fee placeholders are located in the Contact &amp; Payment section below.
+              </p>
+              <button type="submit" class="px-4 py-2 rounded-full bg-emeraldMid text-white text-xs font-semibold">
+                Publish Global Notice
+              </button>
+            </form>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- FAQ SECTION                                                           -->
+    <!-- ===================================================================== -->
+    <section id="faq" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-10 py-14 sm:py-20 border-t border-[var(--border-soft)] reveal-section">
+      <div class="max-w-3xl mb-8">
+        <p class="text-xs mono-code uppercase tracking-widest text-[var(--text-secondary)] mb-2">
+          05 · Frequently Asked Questions
+        </p>
+        <h2 class="text-3xl sm:text-5xl font-extrabold tracking-tight">
+          Common questions answered clearly.
+        </h2>
+      </div>
+
+      <div id="faqList" class="max-w-4xl space-y-3 ui-sans">
+        <!-- Populated via JS -->
+      </div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- CONTACT SECTION, SUPPORT TIMING & PAYMENT PLACEHOLDERS                -->
+    <!-- ===================================================================== -->
+    <section id="contact" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-10 py-14 sm:py-20 border-t border-[var(--border-soft)] reveal-section ui-sans">
+      <div class="mb-10">
+        <p class="text-xs mono-code uppercase tracking-widest text-[var(--text-secondary)] mb-2">
+          06 · Contact, Support &amp; Payment Placeholders
+        </p>
+        <h2 class="text-4xl sm:text-6xl font-black tracking-tight">
+          Get in touch.
+        </h2>
+        <p class="mt-2 text-sm sm:text-base text-[var(--text-secondary)] max-w-2xl">
+          Reach out for course admission, batch timings, or fee support. <strong>Response timing: Within 24 working hours.</strong>
+        </p>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+        <form id="contactForm" class="lg:col-span-7 card-surface border rounded-3xl p-6 sm:p-8 shadow-lux space-y-4">
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <div>
+              <label for="cName" class="block text-xs font-semibold mb-1.5">Your name</label>
+              <input
+                id="cName"
+                type="text"
+                required
+                placeholder="Full name"
+                class="w-full px-4 py-2.5 rounded-xl tint-surface border text-sm focus:outline-none focus:border-emeraldMid"
+              />
+            </div>
+            <div>
+              <label for="cEmail" class="block text-xs font-semibold mb-1.5">Email or WhatsApp number</label>
+              <input
+                id="cEmail"
+                type="text"
+                required
+                placeholder="admissions@alazmiquran.org"
+                class="w-full px-4 py-2.5 rounded-xl tint-surface border text-sm focus:outline-none focus:border-emeraldMid"
+              />
+            </div>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <div>
+              <label for="cCourse" class="block text-xs font-semibold mb-1.5">Course / subject</label>
+              <select
+                id="cCourse"
+                class="w-full px-4 py-2.5 rounded-xl tint-surface border text-sm focus:outline-none focus:border-emeraldMid"
+              >
+                <option value="Tajweed & Makharij">Tajweed &amp; Makharij</option>
+                <option value="Nazra & Qaida">Nazra &amp; Qaida</option>
+                <option value="Hifz-ul-Qur'an">Hifz-ul-Qur'an</option>
+                <option value="Tarjuma & Tafseer">Tarjuma &amp; Tafseer</option>
+                <option value="Fee Payment Inquiry">Fee Payment Inquiry</option>
+              </select>
+            </div>
+            <div>
+              <label for="cTiming" class="block text-xs font-semibold mb-1.5">Preferred timing</label>
+              <input
+                id="cTiming"
+                type="text"
+                placeholder="Morning / Evening / Weekend"
+                class="w-full px-4 py-2.5 rounded-xl tint-surface border text-sm focus:outline-none focus:border-emeraldMid"
+              />
+            </div>
+          </div>
+
+          <div>
+            <label for="cMessage" class="block text-xs font-semibold mb-1.5">Message</label>
+            <textarea
+              id="cMessage"
+              rows="4"
+              required
+              placeholder="Write your question or enrollment details..."
+              class="w-full px-4 py-2.5 rounded-xl tint-surface border text-sm focus:outline-none focus:border-emeraldMid"
+            ></textarea>
+          </div>
+
+          <div id="cFeedback" class="hidden p-3.5 rounded-2xl bg-emerald-50 border border-emerald-200 text-emerald-900 text-xs sm:text-sm font-medium"></div>
+
+          <button
+            type="submit"
+            class="inline-flex items-center gap-2 px-6 py-3 rounded-full goldencyan-cta text-sm hover:opacity-95 transition"
+          >
+            <span>Send message</span>
+            <span>→</span>
+          </button>
+        </form>
+
+        <div class="lg:col-span-5 space-y-4">
+          <div class="card-surface border rounded-3xl p-6 shadow-lux space-y-2.5">
+            <div class="flex items-center justify-between">
+              <span class="text-xs mono-code uppercase font-bold text-goldPale">Support &amp; Response Timing</span>
+              <span class="text-xs mono-code px-2.5 py-0.5 rounded-full bg-cyanSurface border border-cyanBright/40 text-cyanBright font-semibold">&lt; 24h Reply</span>
+            </div>
+            <p class="text-sm"><strong>Email:</strong> <span class="mono-code text-xs text-cyanBright">support@alazmiquran.org</span></p>
+            <p class="text-xs text-[var(--text-secondary)] leading-relaxed">
+              <strong>Response Timing:</strong> Support replies within <strong>24 working hours</strong> on all weekdays and batch days.
+            </p>
+          </div>
+
+          <!-- PAYMENT PLACEHOLDER BLOCK (Clear markers for easy updates) -->
+          <div class="card-surface border rounded-3xl p-6 shadow-lux space-y-3">
+            <div class="flex items-center justify-between">
+              <span class="text-xs mono-code uppercase font-bold text-goldPale">Fee Payment Placeholders</span>
+              <span class="text-[10px] mono-code px-2 py-0.5 rounded-full tint-surface border">Editable</span>
+            </div>
+            <div class="p-3.5 rounded-2xl tint-surface border text-xs mono-code space-y-1.5">
+              <!-- [PAYMENT_UPI_PLACEHOLDER] -->
+              <div><strong>UPI ID:</strong> <span id="upiSlot" class="text-cyanBright">[PLACEHOLDER_UPI_ID]</span></div>
+              <!-- [PAYMENT_BANK_PLACEHOLDER] -->
+              <div><strong>Bank Account:</strong> <span id="bankSlot" class="text-cyanBright">[PLACEHOLDER_BANK_ACCOUNT_NUMBER]</span></div>
+              <div><strong>IFSC Code:</strong> <span id="ifscSlot" class="text-cyanBright">[PLACEHOLDER_IFSC_CODE]</span></div>
+              <!-- [PAYMENT_NOTE_PLACEHOLDER] -->
+              <div><strong>Payment Note:</strong> <span id="payNoteSlot" class="text-goldPale">[PLACEHOLDER_SEND_RECEIPT_TO_SUPPORT]</span></div>
+            </div>
+            <button
+              id="copyPaymentBtn"
+              type="button"
+              class="px-3.5 py-1.5 rounded-full tint-surface border text-xs font-semibold hover:border-cyanBright transition"
+            >
+              Copy payment placeholders
+            </button>
+            <p id="copyPaymentMsg" class="text-[11px] mono-code text-cyanGlow h-4"></p>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ===================================================================== -->
+  <!-- FOOTER WITH EMBLEM, SOCIAL LINKS & "DEVELOPED BY YUSUF JAMSHED"       -->
+  <!-- ===================================================================== -->
+  <footer class="relative z-10 border-t border-[var(--border-soft)] py-12 sm:py-16 ui-sans">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-10">
+      <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-6 pb-8 border-b border-[var(--border-soft)]">
+        <div class="flex items-center gap-3.5">
+          <div class="w-12 h-12 rounded-2xl bg-cyanSurface text-goldPale border border-goldMetal/45 flex items-center justify-center shrink-0">
+            <svg class="w-8 h-8" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <path d="M32 6L38.2 14.6L48.8 14.2L48.8 24.8L57.4 31L48.8 37.2L48.8 47.8L38.2 47.4L32 56L25.8 47.4L15.2 47.8L15.2 37.2L6.6 31L15.2 24.8L15.2 14.2L25.8 14.6L32 6Z" stroke="#f5c451" stroke-width="2.4" fill="rgba(0,229,255,0.16)"/>
+              <path d="M20 44V28C20 21.373 25.373 16 32 16C38.627 16 44 21.373 44 28V44" stroke="#22d3ee" stroke-width="2.5" stroke-linecap="round"/>
+              <circle cx="32" cy="28" r="4" fill="#fde68a"/>
+            </svg>
+          </div>
+          <div>
+            <h2 class="text-2xl sm:text-3xl font-black tracking-tight">Al Azmi Quran Academy</h2>
+            <p class="text-xs text-[var(--text-secondary)]">Structured Qur'an, Tajweed, Hifz, Tarjuma &amp; Tafseer</p>
+          </div>
+        </div>
+
+        <!-- WhatsApp Channel, Instagram, Facebook & YouTube Links -->
+        <div class="flex flex-wrap items-center gap-2">
+          <a href="#" aria-label="WhatsApp Channel" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-full card-surface border text-xs font-semibold hover:border-cyanBright transition">
+            <svg class="w-4 h-4 text-cyanBright" fill="currentColor" viewBox="0 0 24 24">
+              <path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38c1.45.79 3.08 1.21 4.74 1.21 5.46 0 9.91-4.45 9.91-9.91S17.5 2 12.04 2z"/>
+            </svg>
+            <span>WhatsApp Channel</span>
+          </a>
+          <a href="#" aria-label="Instagram" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-full card-surface border text-xs font-semibold hover:border-goldMetal transition">
+            <svg class="w-4 h-4 text-goldMetal" fill="currentColor" viewBox="0 0 24 24">
+              <path d="M7.75 2h8.5A5.75 5.75 0 0 1 22 7.75v8.5A5.75 5.75 0 0 1 16.25 22h-8.5A5.75 5.75 0 0 1 2 16.25v-8.5A5.75 5.75 0 0 1 7.75 2zm4.25 5a5 5 0 1 0 0 10 5 5 0 0 0 0-10z"/>
+            </svg>
+            <span>Instagram</span>
+          </a>
+          <a href="#" aria-label="Facebook" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-full card-surface border text-xs font-semibold hover:border-cyanBright transition">
+            <svg class="w-4 h-4 text-cyanBright" fill="currentColor" viewBox="0 0 24 24">
+              <path d="M13.5 22v-8.2h2.75l.41-3.2H13.5V8.56c0-.93.26-1.56 1.59-1.56h1.7V4.14c-.29-.04-1.3-.13-2.48-.13-2.45 0-4.13 1.5-4.13 4.25v2.34H7.4v3.2h2.78V22h3.32z"/>
+            </svg>
+            <span>Facebook</span>
+          </a>
+          <a href="#" aria-label="YouTube" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-full card-surface border text-xs font-semibold hover:border-goldMetal transition">
+            <svg class="w-4 h-4 text-goldMetal" fill="currentColor" viewBox="0 0 24 24">
+              <path d="M21.58 7.19a2.75 2.75 0 0 0-1.94-1.95C17.93 4.78 12 4.78 12 4.78s-5.93 0-7.64.46A2.75 2.75 0 0 0 2.42 7.19 28.9 28.9 0 0 0 2 12a28.9 28.9 0 0 0 .42 4.81 2.75 2.75 0 0 0 1.94 1.95c1.71.46 7.64.46 7.64.46s5.93 0 7.64-.46a2.75 2.75 0 0 0 1.94-1.95A28.9 28.9 0 0 0 22 12a28.9 28.9 0 0 0-.42-4.81zM10 15.2V8.8l5.4 3.2-5.4 3.2z"/>
+            </svg>
+            <span>YouTube</span>
+          </a>
+        </div>
+      </div>
+
+      <div class="pt-6 flex flex-col sm:flex-row sm:items-center justify-between gap-3 text-xs text-[var(--text-secondary)]">
+        <p class="font-bold text-goldPale">
+          Developed by Yusuf Jamshed
+        </p>
+        <p>
+          Al Azmi Quran Academy · <span id="footerYear">2026</span>
+        </p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ===================================================================== -->
+  <!-- COURSE SYLLABUS & ENROLLMENT DRAWER                                   -->
+  <!-- ===================================================================== -->
+  <div
+    id="enrollDrawer"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="drawerCourseTitle"
+    class="fixed inset-0 z-50 hidden bg-black/55 backdrop-blur-xs flex items-center justify-center p-4 ui-sans"
+  >
+    <div class="w-full max-w-2xl card-surface border rounded-3xl p-6 sm:p-8 shadow-float relative">
+      <button
+        id="closeDrawerBtn"
+        type="button"
+        aria-label="Close course details"
+        class="w-8 h-8 rounded-full bg-emeraldMid text-white flex items-center justify-center text-xs font-bold float-right"
+      >
+        ✕
+      </button>
+      <span id="drawerCourseTag" class="inline-block text-[11px] mono-code px-3 py-1 rounded-full tint-surface border font-semibold mb-2"></span>
+      <h3 id="drawerCourseTitle" class="text-2xl sm:text-3xl font-black tracking-tight"></h3>
+      <p id="drawerCourseMeta" class="text-xs mono-code text-[var(--text-secondary)] mt-1"></p>
+      <p id="drawerCourseFee" class="text-lg font-extrabold text-emeraldBright mt-3"></p>
+
+      <div class="mt-4 pt-4 border-t border-[var(--border-soft)]">
+        <h4 class="text-sm font-extrabold mb-2">Syllabus Overview</h4>
+        <ul id="drawerCoursePoints" class="list-disc pl-5 space-y-1.5 text-sm text-[var(--text-secondary)]"></ul>
+      </div>
+
+      <div class="mt-6 flex justify-end gap-2">
+        <a href="#contact" id="drawerProceedBtn" class="px-5 py-2.5 rounded-full bg-emeraldMid text-white text-xs font-semibold">
+          Proceed to Enrollment →
+        </a>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- 30-SECOND BRIEF MODAL                                                 -->
+  <!-- ===================================================================== -->
+  <div
+    id="briefModal"
+    role="dialog"
+    aria-modal="true"
+    class="fixed inset-0 z-50 hidden bg-black/55 backdrop-blur-xs flex items-center justify-center p-4 ui-sans"
+  >
+    <div class="w-full max-w-lg card-surface border rounded-3xl p-6 sm:p-8 shadow-float relative">
+      <button
+        id="closeBriefBtn"
+        type="button"
+        aria-label="Close brief modal"
+        class="w-8 h-8 rounded-full bg-emeraldMid text-white flex items-center justify-center text-xs font-bold float-right"
+      >
+        ✕
+      </button>
+      <span class="inline-block text-[11px] mono-code px-2.5 py-1 rounded-full tint-surface border mb-3">
+        30-SECOND SNAPSHOT
+      </span>
+      <h3 class="text-2xl font-black tracking-tight">Al Azmi Quran Academy</h3>
+      <p class="mt-3 text-sm text-[var(--text-secondary)] leading-relaxed">
+        Starts with a timed Arabic Welcome → A'udhu billah → Bismillah opening, features Hadith of the Day with an inner animated canvas, animated enrollment counters (0 to 1,000 students &amp; 100+ alumni), dedicated teachers with animated specializations, courses, Student/Teacher/Admin portals, FAQ, and payment placeholders. Developed by Yusuf Jamshed.
+      </p>
+    </div>
+  </div>
+
+  <script>
+    // =======================================================================
+    // 1. DATA: HADITHS, TEACHERS (WITH PORTRAITS & ANIMATED SPECIALIZATION),
+    //    COURSES, FAQ, PORTAL STATE
+    // =======================================================================
+    const HADITHS = [
+      {
+        ref: 'Sahih al-Bukhari · 5027',
+        arabic: 'خَيْرُكُمْ مَنْ تَعَلَّمَ الْقُرْآنَ وَعَلَّمَهُ',
+        translit: "Khayrukum man ta'allamal-Qur'ana wa 'allamahu",
+        urdu: 'تم میں سب سے بہتر وہ شخص ہے جو قرآن سیکھے اور سکھائے۔',
+        meaning: '"The best among you are those who learn the Qur\'an and teach it."'
+      },
+      {
+        ref: 'Sahih Muslim · 804',
+        arabic: 'اقْرَءُوا الْقُرْآنَ فَإِنَّهُ يَأْتِي يَوْمَ الْقِيَامَةِ شَفِيعًا لِأَصْحَابِهِ',
+        translit: "Iqra'ul-Qur'ana fa-innahu ya'ti yawmal-qiyamati shafi'an li-ashabihi",
+        urdu: 'قرآن پڑھا کرو، کیونکہ وہ قیامت کے دن اپنے پڑھنے والوں کے لیے شفاعت کر کے آئے گا۔',
+        meaning: '"Recite the Qur\'an, for it will come as an intercessor for its companions on the Day of Resurrection."'
+      },
+      {
+        ref: 'Sunan Abi Dawud · 1450',
+        arabic: 'الْمَاهِرُ بِالْقُرْآنِ مَعَ السَّفَرَةِ الْكِرَامِ الْبَرَرَةِ',
+        translit: "Al-mahiru bil-Qur'ani ma'as-safaratil-kiramil-bararah",
+        urdu: 'قرآن میں مہارت رکھنے والا معزز اور نیک لکھنے والے فرشتوں کے ساتھ ہوگا۔',
+        meaning: '"The one who is skilled in the Qur\'an is with the noble, obedient scribes."'
+      },
+      {
+        ref: 'Sahih al-Bukhari · 1',
+        arabic: 'إِنَّمَا الأَعْمَالُ بِالنِّيَّاتِ',
+        translit: "Innamal-a'malu bin-niyyat",
+        urdu: 'اعمال کا دارومدار نیتوں پر ہے۔',
+        meaning: '"Actions are judged by intentions."'
+      }
+    ];
+
+    const TEACHERS = [
+      {
+        name: 'Qari Tariq Mahmood',
+        specialization: 'Tajweed & Makharij Specialist',
+        specKey: 'Tajweed',
+        experience: '9+ Years Experience',
+        bio: 'Focuses on exact Makharij articulation, Noon/Meem Sakin rules, Madd elongation, and calm recitation correction.',
+        portraitBg: '#0f3d2e',
+        accent: '#ebd38b'
+      },
+      {
+        name: 'Muallim Zubair Siddiqui',
+        specialization: 'Nazra & Qaida Specialist',
+        specKey: 'Nazra',
+        experience: '7+ Years Experience',
+        bio: 'Guides beginners and young learners from Arabic letters and vowels to fluent, confident Qur\'an reading.',
+        portraitBg: '#14532d',
+        accent: '#86efac'
+      },
+      {
+        name: 'Hafiz Salman Farooqui',
+        specialization: 'Hifz-ul-Qur\'an Specialist',
+        specKey: 'Hifz',
+        experience: '10+ Years Experience',
+        bio: 'Structures daily Sabaq, Sabqi, and Manzil revision plans with steady accountability and clear oral checks.',
+        portraitBg: '#064e3b',
+        accent: '#fde68a'
+      },
+      {
+        name: 'Ustadha Maryam Qureshi',
+        specialization: 'Tarjuma & Tafseer Specialist',
+        specKey: 'Tarjuma & Tafseer',
+        experience: '8+ Years Experience',
+        bio: 'Explains Qur\'anic vocabulary, translation, context, and practical Tafseer lessons in clear, thoughtful sessions.',
+        portraitBg: '#1e3a2f',
+        accent: '#f3d27a'
+      }
+    ];
+
+    const COURSES = [
+      {
+        name: 'Qaida & Fluent Nazra Course',
+        category: 'Nazra',
+        level: 'Beginner · All Ages',
+        timing: 'Mon–Fri · 5:00 PM – 6:00 PM IST',
+        fee: '₹500 / month',
+        syllabus: [
+          'Arabic letter shapes, harakat, sukoon, tanween & waqf rules',
+          'Guided daily recitation practice with individual feedback',
+          'Shared practice sheets & regular reading checkpoints'
+        ]
+      },
+      {
+        name: 'Tajweed & Makharij Mastery',
+        category: 'Tajweed',
+        level: 'Foundation to Intermediate',
+        timing: 'Tue–Sat · 6:15 PM – 7:15 PM IST',
+        fee: '₹650 / month',
+        syllabus: [
+          'Makharij (exit points) of throat, tongue & lips',
+          'Noon Sakin, Tanween, Meem Sakin, Qalqalah & Madd',
+          'Post-class PPT slides and structured Tajweed drills'
+        ]
+      },
+      {
+        name: 'Hifz-ul-Qur\'an & Revision Track',
+        category: 'Hifz',
+        level: 'Dedicated Memorization',
+        timing: 'Sat–Thu · Morning & Evening Batches',
+        fee: '₹800 / month',
+        syllabus: [
+          'Sabaq (new lesson), Sabqi (recent revision) & Manzil tracking',
+          'Attendance, study minutes & oral evaluation logs',
+          'Consistent pacing tailored to student capacity'
+        ]
+      },
+      {
+        name: 'Qur\'an Tarjuma & Tafseer Course',
+        category: 'Tarjuma & Tafseer',
+        level: 'Youth & Adults',
+        timing: 'Fri–Sun · 7:30 PM – 8:30 PM IST',
+        fee: '₹700 / month',
+        syllabus: [
+          'Word-for-word translation & core Qur\'anic terms',
+          'Context & Tafseer commentary with real-life application',
+          'Post-class summary notes & term assessment'
+        ]
+      },
+      {
+        name: 'Weekend Qur\'an & Adab Batch',
+        category: 'Tajweed',
+        level: 'Weekend Learners',
+        timing: 'Sat–Sun · 9:30 AM – 11:00 AM IST',
+        fee: '₹450 / month',
+        syllabus: [
+          'Weekend Tajweed reinforcement & recitation review',
+          'Daily duas, prayer comprehension & Islamic adab',
+          'Accessible schedule for school & working learners'
+        ]
+      },
+      {
+        name: 'Selected Surahs & Tafseer Workshop',
+        category: 'Tarjuma & Tafseer',
+        level: 'Intermediate',
+        timing: 'Wed–Thu · 8:30 PM – 9:30 PM IST',
+        fee: '₹550 / month',
+        syllabus: [
+          'Meaning, themes & lessons of frequently recited Surahs',
+          'Interactive discussion, slides & recap sheets',
+          'Marks & result published in Student Portal'
+        ]
+      }
+    ];
+
+    const FAQS = [
+      {
+        q: 'How do live classes work?',
+        a: 'Live classes take place in scheduled batch slots using the inbuilt Jitsi Meet classroom inside the portal (or via direct room link), complete with live teaching, recitation checks, and screen/PPT explanations.'
+      },
+      {
+        q: 'How will I get post-class PPTs and study notes?',
+        a: 'Teachers upload post-class PPT slides, study sheets, and reference files directly into the portal\'s Shared Class PPTs & Study Files section so students can review anytime.'
+      },
+      {
+        q: 'When are exams held and how are results announced?',
+        a: 'Assessments are conducted at planned intervals. Teachers publish exam marks and result announcements directly to the Student Portal.'
+      },
+      {
+        q: 'How does fee payment work?',
+        a: 'Course fees are shown on each course card, and payment placeholders (UPI / Bank / Note) are clearly provided in the Contact section for easy setup.'
+      }
+    ];
+
+    // =======================================================================
+    // 2. SINGLE-SLOT OPENING SEQUENCE: WELCOME (ARABIC) -> A'UDHU -> BISMILLAH
+    // =======================================================================
+    const OPENING_PHASES = [
+      {
+        pill: 'Phase 1 / 3 · Arabic Welcome',
+        progress: '33%',
+        kicker: 'Al Azmi Quran Academy',
+        arabic: 'أَهْلًا وَسَهْلًا بِكُمْ — مرحباً بكم في أكاديمية الأزمي للقرآن',
+        translit: "Ahlan wa sahlan bikum · Marhaban bikum fi Akademiyyatil-Azmi lil-Qur'an",
+        urdu: 'الاعظمی قرآن اکیڈمی میں آپ کو دلی خوش آمدید',
+        sub: 'Welcome to Al Azmi Quran Academy'
+      },
+      {
+        pill: "Phase 2 / 3 · A'udhu billah",
+        progress: '66%',
+        kicker: 'Seeking Refuge in Allah',
+        arabic: 'أَعُوذُ بِاللَّهِ مِنَ الشَّيْطَانِ الرَّجِيمِ',
+        translit: "A'udhu billahi minash-shaytanir-rajim",
+        urdu: 'میں پناہ مانگتا ہوں اللہ کی شیطان مردود سے',
+        sub: 'I seek refuge in Allah from the accursed Satan'
+      },
+      {
+        pill: 'Phase 3 / 3 · Bismillah',
+        progress: '100%',
+        kicker: 'Beginning in the Name of Allah',
+        arabic: 'بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ',
+        translit: "Bismillahir-Rahmanir-Rahim",
+        urdu: 'شروع اللہ کے نام سے جو بڑا مہربان نہایت رحم فرمانے والا ہے',
+        sub: 'In the name of Allah, the Most Gracious, the Most Merciful'
+      }
+    ];
+
+    const openingOverlay = document.getElementById('openingCeremonyOverlay');
+    const ceremonyActiveSlot = document.getElementById('ceremonyActiveSlot');
+    const ceremonyStepPill = document.getElementById('ceremonyStepPill');
+    const ceremonyProgressBar = document.getElementById('ceremonyProgressBar');
+    let ceremonyTimers = [];
+
+    function clearCeremonyTimers() {
+      ceremonyTimers.forEach(id => clearTimeout(id));
+      ceremonyTimers = [];
+    }
+
+    function renderCeremonyPhase(phaseIndex) {
+      const phase = OPENING_PHASES[phaseIndex];
+      if (!phase) return;
+      ceremonyStepPill.textContent = phase.pill;
+      ceremonyProgressBar.style.width = phase.progress;
+
+      // Single-slot replacement ensures zero overlapping text layers
+      ceremonyActiveSlot.innerHTML = `
+        <p class="text-xs ui-sans uppercase tracking-[0.22em] text-cyanBright">${phase.kicker}</p>
+        <p class="arabic-calligraphy text-2xl sm:text-4xl font-bold text-goldPale" dir="rtl">${phase.arabic}</p>
+        <p class="ui-sans text-xs sm:text-sm italic text-cyanBright">${phase.translit}</p>
+        <p class="urdu-nastaliq text-xl sm:text-2xl font-semibold text-white">${phase.urdu}</p>
+        <p class="ui-sans text-xs sm:text-sm text-[var(--text-secondary)]">${phase.sub}</p>
+      `;
+    }
+
+    function closeOpeningCeremony() {
+      clearCeremonyTimers();
+      openingOverlay.classList.add('opacity-0');
+      const t = setTimeout(() => {
+        openingOverlay.classList.add('hidden');
+        ceremonyActiveSlot.innerHTML = '';
+      }, 450);
+      ceremonyTimers.push(t);
+    }
+
+    function runOpeningCeremony() {
+      clearCeremonyTimers();
+      openingOverlay.classList.remove('hidden', 'opacity-0');
+      renderCeremonyPhase(0);
+
+      // Phase 2: A'udhu billah after 2.4s
+      const t1 = setTimeout(() => renderCeremonyPhase(1), 2400);
+      // Phase 3: Bismillah stays visible for ~3.4s (4.8s to 8.2s)
+      const t2 = setTimeout(() => renderCeremonyPhase(2), 4800);
+      // Smooth exit to academy
+      const t3 = setTimeout(() => closeOpeningCeremony(), 8200);
+
+      ceremonyTimers.push(t1, t2, t3);
+    }
+
+    document.getElementById('skipIntroBtn').addEventListener('click', closeOpeningCeremony);
+    document.getElementById('replayOpeningBtn').addEventListener('click', runOpeningCeremony);
+
+    // =======================================================================
+    // 3. FONT STYLE, GOLDEN-CYAN TONE SWITCHER & 30-SECOND BRIEF MODAL
+    // =======================================================================
+    const fontToggleBtn = document.getElementById('fontToggleBtn');
+    const fontModeLabel = document.getElementById('fontModeLabel');
+    let isModernFont = false;
+
+    fontToggleBtn.addEventListener('click', () => {
+      isModernFont = !isModernFont;
+      document.body.classList.toggle('modern-font-mode', isModernFont);
+      fontModeLabel.textContent = isModernFont ? 'Font: Sans' : 'Font: Serif';
+    });
+
+    document.getElementById('nightToggleBtn').addEventListener('click', () => {
+      document.body.classList.toggle('soft-cyan-mode');
+    });
+
+    const briefModal = document.getElementById('briefModal');
+    document.getElementById('openBriefBtn').addEventListener('click', () => briefModal.classList.remove('hidden'));
+    document.getElementById('closeBriefBtn').addEventListener('click', () => briefModal.classList.add('hidden'));
+    briefModal.addEventListener('click', (e) => {
+      if (e.target === briefModal) briefModal.classList.add('hidden');
+    });
+
+    // =======================================================================
+    // 4. HADITH OF THE DAY + GOLDEN-CYAN INNER CANVAS + AMBIENT CANVAS
+    // =======================================================================
+    let hadithPointer = 0;
+    function renderCurrentHadith() {
+      const item = HADITHS[hadithPointer];
+      document.getElementById('hadithRefPill').textContent = item.ref;
+      document.getElementById('hadithCounterPill').textContent = `${hadithPointer + 1} / ${HADITHS.length}`;
+      document.getElementById('hadithArabicDisplay').textContent = item.arabic;
+      document.getElementById('hadithTranslitDisplay').textContent = item.translit;
+      document.getElementById('hadithUrduDisplay').textContent = item.urdu;
+      document.getElementById('hadithMeaningDisplay').textContent = item.meaning;
+    }
+
+    document.getElementById('nextHadithBtn').addEventListener('click', () => {
+      hadithPointer = (hadithPointer + 1) % HADITHS.length;
+      renderCurrentHadith();
+    });
+    document.getElementById('prevHadithBtn').addEventListener('click', () => {
+      hadithPointer = (hadithPointer - 1 + HADITHS.length) % HADITHS.length;
+      renderCurrentHadith();
+    });
+
+    // Animated Golden & Cyan Canvas Inside Hadith Card
+    const hadithInnerCanvas = document.getElementById('hadithInnerCanvas');
+    const hadithCtx = hadithInnerCanvas.getContext('2d');
+    const innerParticles = Array.from({ length: 28 }, (_, i) => ({
+      xRatio: ((i * 37) % 100) / 100,
+      yRatio: ((i * 53) % 100) / 100,
+      r: 1.6 + (i % 3),
+      speed: 0.0013 + (i % 4) * 0.0004,
+      phase: i * 0.75,
+      isGold: i % 2 === 0
+    }));
+
+    // Interactive Golden & Cyan Ambient Page Canvas
+    const ambientCanvas = document.getElementById('ambientCanvas');
+    const ambientCtx = ambientCanvas.getContext('2d');
+    let pointerX = 0.5;
+    let pointerY = 0.5;
+
+    window.addEventListener('mousemove', (e) => {
+      pointerX = e.clientX / Math.max(1, window.innerWidth);
+      pointerY = e.clientY / Math.max(1, window.innerHeight);
+    }, { passive: true });
+
+    const bgOrbs = Array.from({ length: 28 }, (_, i) => ({
+      bx: ((i * 41 + 13) % 100) / 100,
+      by: ((i * 29 + 19) % 100) / 100,
+      radius: 2 + (i % 3),
+      drift: 0.0004 + (i % 3) * 0.0002,
+      seed: i * 1.15,
+      isGold: i % 2 === 1
+    }));
+
+    let animClock = 0;
+    function renderCanvases() {
+      animClock += 0.025;
+
+      // 1) Inner Hadith Canvas (Golden & Cyan waves + particles)
+      const iRect = hadithInnerCanvas.getBoundingClientRect();
+      const dpr = window.devicePixelRatio || 1;
+      hadithInnerCanvas.width = Math.max(1, Math.floor(iRect.width * dpr));
+      hadithInnerCanvas.height = Math.max(1, Math.floor(iRect.height * dpr));
+      hadithCtx.save();
+      hadithCtx.scale(dpr, dpr);
+
+      for (let w = 0; w < 3; w++) {
+        hadithCtx.beginPath();
+        for (let x = 0; x <= iRect.width; x += 10) {
+          const y = iRect.height * 0.5 + Math.sin(x * 0.018 + animClock * (1.2 + w * 0.3) + w) * (10 + w * 4);
+          if (x === 0) hadithCtx.moveTo(x, y);
+          else hadithCtx.lineTo(x, y);
+        }
+        hadithCtx.strokeStyle = w === 0 ? 'rgba(245, 196, 81, 0.45)' : 'rgba(0, 229, 255, 0.28)';
+        hadithCtx.lineWidth = 1.7;
+        hadithCtx.stroke();
+      }
+
+      innerParticles.forEach(p => {
+        p.xRatio = (p.xRatio + p.speed) % 1;
+        const px = p.xRatio * iRect.width;
+        const py = p.yRatio * iRect.height + Math.sin(animClock * 1.8 + p.phase) * 7;
+        hadithCtx.beginPath();
+        hadithCtx.arc(px, py, p.r, 0, Math.PI * 2);
+        hadithCtx.fillStyle = p.isGold ? 'rgba(245, 196, 81, 0.75)' : 'rgba(34, 211, 238, 0.72)';
+        hadithCtx.fill();
+      });
+      hadithCtx.restore();
+
+      // 2) Ambient Page Canvas (Golden & Cyan stars/motes)
+      const aRect = ambientCanvas.getBoundingClientRect();
+      ambientCanvas.width = Math.max(1, Math.floor(aRect.width * dpr));
+      ambientCanvas.height = Math.max(1, Math.floor(aRect.height * dpr));
+      ambientCtx.save();
+      ambientCtx.scale(dpr, dpr);
+
+      bgOrbs.forEach(orb => {
+        const ox = ((orb.bx + Math.sin(animClock * 0.4 + orb.seed) * 0.02 + (pointerX - 0.5) * 0.03) % 1 + 1) % 1 * aRect.width;
+        const oy = ((orb.by + Math.cos(animClock * 0.35 + orb.seed) * 0.02 + (pointerY - 0.5) * 0.03) % 1 + 1) % 1 * aRect.height;
+        ambientCtx.beginPath();
+        ambientCtx.arc(ox, oy, orb.radius, 0, Math.PI * 2);
+        ambientCtx.fillStyle = orb.isGold ? 'rgba(245, 196, 81, 0.22)' : 'rgba(0, 229, 255, 0.18)';
+        ambientCtx.fill();
+      });
+      ambientCtx.restore();
+
+      requestAnimationFrame(renderCanvases);
+    }
+
+    // =======================================================================
+    // 5. ANIMATED COUNTERS (0 -> 1,000 STUDENTS & 100+ ALUMNI)
+    // =======================================================================
+    const studentsCounterVal = document.getElementById('studentsCounterVal');
+    const alumniCounterVal = document.getElementById('alumniCounterVal');
+    const coursesCounterVal = document.getElementById('coursesCounterVal');
+    let counterAnimId = null;
+
+    function animateAcademyCounters() {
+      if (counterAnimId) cancelAnimationFrame(counterAnimId);
+      const duration = 1800;
+      const startTime = performance.now();
+
+      function tick(now) {
+        const progress = Math.min(1, (now - startTime) / duration);
+        const eased = 1 - Math.pow(1 - progress, 3);
+
+        const studentsNum = Math.round(eased * 1000);
+        const alumniNum = Math.round(eased * 100);
+        const coursesNum = Math.round(eased * COURSES.length);
+
+        studentsCounterVal.textContent = studentsNum.toLocaleString();
+        alumniCounterVal.textContent = alumniNum.toLocaleString();
+        coursesCounterVal.textContent = String(coursesNum);
+
+        if (progress < 1) {
+          counterAnimId = requestAnimationFrame(tick);
+        }
+      }
+
+      counterAnimId = requestAnimationFrame(tick);
+    }
+
+    document.getElementById('replayCountersBtn').addEventListener('click', animateAcademyCounters);
+
+    // =======================================================================
+    // 6. DEDICATED TEACHERS (WITH PORTRAITS & ANIMATED SPECIALIZATION)
+    // =======================================================================
+    const SPEC_FILTERS = ['All', 'Tajweed', 'Nazra', 'Hifz', 'Tarjuma & Tafseer'];
+    let selectedSpecFilter = 'All';
+    const teacherFilterGroup = document.getElementById('teacherFilterGroup');
+    const teachersShowcaseGrid = document.getElementById('teachersShowcaseGrid');
+
+    function renderTeacherFilterPills() {
+      teacherFilterGroup.innerHTML = '';
+      SPEC_FILTERS.forEach(f => {
+        const b = document.createElement('button');
+        b.type = 'button';
+        b.textContent = f;
+        b.className = f === selectedSpecFilter
+          ? 'px-3.5 py-1.5 rounded-full bg-emeraldMid text-white text-xs font-semibold transition'
+          : 'px-3.5 py-1.5 rounded-full tint-surface border text-xs font-medium hover:border-emeraldMid transition';
+        b.addEventListener('click', () => {
+          selectedSpecFilter = f;
+          renderTeacherFilterPills();
+          renderTeacherCards();
+        });
+        teacherFilterGroup.appendChild(b);
+      });
+    }
+
+    function teacherPortraitSvg(t) {
+      return `
+        <svg class="w-16 h-16 rounded-2xl shrink-0 border border-gold/40 shadow-sm" viewBox="0 0 80 80" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <rect width="80" height="80" rx="16" fill="${t.portraitBg}"/>
+          <circle cx="40" cy="30" r="13" fill="#f5e6c8"/>
+          <path d="M22 25C22 15.5 30 11 40 11C50 11 58 15.5 58 25C52 21 28 21 22 25Z" fill="${t.accent}"/>
+          <path d="M18 72C19 55 28 48 40 48C52 48 61 55 62 72" fill="#ffffff" fill-opacity="0.92"/>
+          <path d="M34 49L40 58L46 49" stroke="${t.accent}" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+      `;
+    }
+
+    function renderTeacherCards() {
+      teachersShowcaseGrid.innerHTML = '';
+      const filtered = selectedSpecFilter === 'All'
+        ? TEACHERS
+        : TEACHERS.filter(t => t.specKey === selectedSpecFilter);
+
+      filtered.forEach(t => {
+        const card = document.createElement('article');
+        card.className = 'card-surface border rounded-3xl p-5 sm:p-6 shadow-lux flex flex-col justify-between';
+        card.innerHTML = `
+          <div>
+            <div class="flex items-center gap-3.5 mb-4">
+              ${teacherPortraitSvg(t)}
+              <div>
+                <h3 class="text-base sm:text-lg font-extrabold leading-snug">${t.name}</h3>
+                <p class="text-xs mono-code text-[var(--text-secondary)] mt-0.5">${t.experience}</p>
+              </div>
+            </div>
+
+            <!-- Animated Subject Specialization Badge -->
+            <div class="spec-badge-anim inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-gradient-to-r from-emeraldMid via-emeraldBright to-emeraldMid text-goldLight text-[11px] font-bold mb-3">
+              <span>✦</span>
+              <span>${t.specialization}</span>
+            </div>
+
+            <p class="text-xs sm:text-sm text-[var(--text-secondary)] leading-relaxed">
+              ${t.bio}
+            </p>
+          </div>
+
+          <div class="pt-4 mt-4 border-t border-[var(--border-soft)] flex items-center justify-between text-xs">
+            <span class="mono-code text-[var(--text-secondary)]">${t.specKey}</span>
+            <a href="#contact" class="font-bold underline underline-offset-4 hover:opacity-75">
+              Enroll under ${t.specKey} →
+            </a>
+          </div>
+        `;
+        teachersShowcaseGrid.appendChild(card);
+      });
+    }
+
+    // =======================================================================
+    // 7. COURSES SHOWCASE & SYLLABUS DRAWER
+    // =======================================================================
+    const COURSE_FILTER_LIST = ['All', 'Nazra', 'Tajweed', 'Hifz', 'Tarjuma & Tafseer'];
+    let selectedCourseFilter = 'All';
+    const courseCategoryGroup = document.getElementById('courseCategoryGroup');
+    const coursesShowcaseGrid = document.getElementById('coursesShowcaseGrid');
+
+    function renderCourseFilterPills() {
+      courseCategoryGroup.innerHTML = '';
+      COURSE_FILTER_LIST.forEach(cat => {
+        const b = document.createElement('button');
+        b.type = 'button';
+        b.textContent = cat;
+        b.className = cat === selectedCourseFilter
+          ? 'px-3.5 py-1.5 rounded-full bg-emeraldMid text-white text-xs font-semibold transition'
+          : 'px-3.5 py-1.5 rounded-full tint-surface border text-xs font-medium hover:border-emeraldMid transition';
+        b.addEventListener('click', () => {
+          selectedCourseFilter = cat;
+          renderCourseFilterPills();
+          renderCourseCards();
+        });
+        courseCategoryGroup.appendChild(b);
+      });
+    }
+
+    const enrollDrawer = document.getElementById('enrollDrawer');
+    function openCourseDetails(course) {
+      document.getElementById('drawerCourseTag').textContent = `${course.category} · ${course.level}`;
+      document.getElementById('drawerCourseTitle').textContent = course.name;
+      document.getElementById('drawerCourseMeta').textContent = `Timing: ${course.timing}`;
+      document.getElementById('drawerCourseFee').textContent = `Course Fee: ${course.fee}`;
+      document.getElementById('drawerCoursePoints').innerHTML = course.syllabus.map(pt => `<li>${pt}</li>`).join('');
+      enrollDrawer.classList.remove('hidden');
+    }
+
+    document.getElementById('closeDrawerBtn').addEventListener('click', () => enrollDrawer.classList.add('hidden'));
+    document.getElementById('drawerProceedBtn').addEventListener('click', () => enrollDrawer.classList.add('hidden'));
+    enrollDrawer.addEventListener('click', (e) => {
+      if (e.target === enrollDrawer) enrollDrawer.classList.add('hidden');
+    });
+
+    function renderCourseCards() {
+      coursesShowcaseGrid.innerHTML = '';
+      const filtered = selectedCourseFilter === 'All'
+        ? COURSES
+        : COURSES.filter(c => c.category === selectedCourseFilter);
+
+      filtered.forEach(c => {
+        const card = document.createElement('article');
+        card.className = 'card-surface border rounded-3xl p-6 shadow-lux flex flex-col justify-between hover:border-emeraldMid transition';
+        card.innerHTML = `
+          <div>
+            <div class="flex items-center justify-between gap-2 mb-3">
+              <span class="px-2.5 py-1 rounded-full tint-surface border text-[11px] mono-code font-semibold">${c.category}</span>
+              <span class="px-2.5 py-1 rounded-full bg-emerald-100 text-emerald-900 text-xs font-extrabold">${c.fee}</span>
+            </div>
+            <h3 class="text-xl font-extrabold tracking-tight">${c.name}</h3>
+            <p class="text-xs font-semibold text-[var(--text-secondary)] mt-1">${c.level}</p>
+            <p class="text-xs mono-code text-[var(--text-secondary)] mt-1">${c.timing}</p>
+
+            <ul class="mt-4 space-y-1.5 text-xs sm:text-sm text-[var(--text-secondary)] list-disc pl-4">
+              ${c.syllabus.map(item => `<li>${item}</li>`).join('')}
+            </ul>
+          </div>
+
+          <div class="pt-5 mt-5 border-t border-[var(--border-soft)] flex items-center justify-between gap-2">
+            <button type="button" class="view-syllabus-btn text-xs font-bold underline underline-offset-4">
+              Syllabus &amp; Details
+            </button>
+            <a href="#contact" class="px-3.5 py-1.5 rounded-full bg-emeraldMid text-white text-xs font-semibold">
+              Enroll →
+            </a>
+          </div>
+        `;
+
+        card.querySelector('.view-syllabus-btn').addEventListener('click', () => openCourseDetails(c));
+        coursesShowcaseGrid.appendChild(card);
+      });
+    }
+
+    // =======================================================================
+    // 8. PORTALS STATE (STUDENT, TEACHER, ADMIN)
+    // =======================================================================
+    const academyPortal = {
+      studentName: 'Amina Khatoon',
+      rollId: 'AZM-204',
+      courses: ['Tajweed & Makharij Mastery', 'Qur\'an Tarjuma & Tafseer Course'],
+      attended: 26,
+      total: 28,
+      minutes: 1290,
+      marks: '94 / 100',
+      result: 'Passed · Distinction',
+      files: [
+        { name: 'Tajweed & Makharij Slides.pptx', by: 'Shared by Qari Tariq Mahmood' },
+        { name: 'Tarjuma & Tafseer Lesson Notes.pdf', by: 'Shared by Ustadha Maryam Qureshi' }
+      ],
+      notices: [
+        { head: 'Live Class Reminder', text: 'Join via Jitsi Meet room Al-Azmi-Live-Classroom at scheduled batch time.' },
+        { head: 'Notes & Exam Update', text: 'Post-class PPTs and exam results are updated directly in your portal.' }
+      ]
+    };
+
+    document.querySelectorAll('.role-switch-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const role = btn.dataset.roleTab;
+        document.getElementById('panelStudent').classList.toggle('hidden', role !== 'student');
+        document.getElementById('panelTeacher').classList.toggle('hidden', role !== 'teacher');
+        document.getElementById('panelAdmin').classList.toggle('hidden', role !== 'admin');
+
+        document.querySelectorAll('.role-switch-btn').forEach(b => {
+          b.className = 'role-switch-btn px-4 py-2 rounded-full tint-surface border text-xs font-semibold';
+        });
+        btn.className = 'role-switch-btn px-4 py-2 rounded-full bg-emeraldMid text-white text-xs font-bold';
+      });
+    });
+
+    function syncPortalViews() {
+      document.getElementById('studentGreeting').textContent = `Student: ${academyPortal.studentName} (Roll: ${academyPortal.rollId})`;
+      document.getElementById('studentBatchInfo').textContent = `Courses: ${academyPortal.courses.join(' · ')}`;
+      document.getElementById('stAttendedVal').textContent = `${academyPortal.attended} / ${academyPortal.total}`;
+      document.getElementById('stMinutesVal').textContent = `${academyPortal.minutes.toLocaleString()} min`;
+      document.getElementById('stMarksVal').textContent = academyPortal.marks;
+      document.getElementById('stResultVal').textContent = academyPortal.result;
+
+      document.getElementById('studentCourseList').innerHTML = academyPortal.courses
+        .map(c => `<li class="p-2.5 rounded-xl card-surface border flex items-center justify-between"><span class="font-semibold">${c}</span><span class="text-[10px] mono-code px-2 py-0.5 rounded-full bg-emerald-100 text-emerald-900">Enrolled</span></li>`)
+        .join('');
+
+      document.getElementById('studentFilesList').innerHTML = academyPortal.files
+        .map(f => `<div class="p-3 rounded-xl card-surface border flex items-center justify-between gap-2"><div><p class="text-xs font-bold">${f.name}</p><p class="text-[11px] text-[var(--text-secondary)]">${f.by}</p></div><span class="text-[10px] mono-code px-2.5 py-1 rounded-full tint-surface border">PPT / Note</span></div>`)
+        .join('');
+
+      document.getElementById('studentNoticeList').innerHTML = academyPortal.notices
+        .map(n => `<div class="p-3 rounded-xl card-surface border"><p class="font-bold text-xs">${n.head}</p><p class="text-[11px] text-[var(--text-secondary)] mt-0.5">${n.text}</p></div>`)
+        .join('');
+
+      document.getElementById('admTeacherCount').textContent = String(TEACHERS.length);
+      document.getElementById('admCourseCount').textContent = String(COURSES.length);
+    }
+
+    document.getElementById('studentAuthForm').addEventListener('submit', (e) => {
+      e.preventDefault();
+      const val = document.getElementById('studentRegisterInput').value.trim();
+      if (!val) return;
+      academyPortal.studentName = val;
+      academyPortal.attended += 1;
+      academyPortal.total += 1;
+      syncPortalViews();
+      document.getElementById('studentRegisterInput').value = '';
+    });
+
+    document.getElementById('stAddMinutesBtn').addEventListener('click', () => {
+      academyPortal.minutes += 15;
+      syncPortalViews();
+    });
+
+    const liveJitsiBox = document.getElementById('liveJitsiBox');
+    let jitsiEmbedded = false;
+    function toggleJitsiEmbed() {
+      jitsiEmbedded = !jitsiEmbedded;
+      if (jitsiEmbedded) {
+        liveJitsiBox.innerHTML = `
+          <div class="space-y-2 text-left">
+            <div class="flex items-center justify-between text-xs mono-code">
+              <span class="text-emeraldBright font-bold">● Live Room: meet.jit.si/AlAzmiQuranAcademyClassroom</span>
+              <span class="text-[var(--text-secondary)]">Screen Share Enabled</span>
+            </div>
+            <iframe
+              src="https://meet.jit.si/AlAzmiQuranAcademyClassroom"
+              title="Al Azmi Quran Academy Live Jitsi Room"
+              allow="camera; microphone; fullscreen; display-capture"
+              class="w-full h-64 rounded-xl border border-[var(--border-soft)] bg-black"
+            ></iframe>
+          </div>
+        `;
+        document.getElementById('toggleLiveJitsiBtn').textContent = 'Leave Live Class';
+      } else {
+        liveJitsiBox.innerHTML = `
+          <p class="text-sm font-bold">Live Class &amp; Screen/PPT Explanation Ready</p>
+          <p class="text-xs text-[var(--text-secondary)]">Click "Start / Join Live Class" to open the embedded Jitsi classroom with audio, video, and screen sharing.</p>
+        `;
+        document.getElementById('toggleLiveJitsiBtn').textContent = 'Start / Join Live Class';
+      }
+    }
+
+    document.getElementById('toggleLiveJitsiBtn').addEventListener('click', toggleJitsiEmbed);
+    document.getElementById('teacherLaunchLiveBtn').addEventListener('click', () => {
+      document.querySelector('[data-role-tab="student"]').click();
+      if (!jitsiEmbedded) toggleJitsiEmbed();
+    });
+
+    document.getElementById('teacherQuickPptBtn').addEventListener('click', () => {
+      academyPortal.files.unshift({
+        name: 'Live Screen & Recitation Explanation.pdf',
+        by: 'Uploaded by Teacher · Live Session'
+      });
+      syncPortalViews();
+      document.getElementById('tResultFeedback').textContent = 'Uploaded class PPT/note to Student Portal.';
+    });
+
+    document.getElementById('teacherResultForm').addEventListener('submit', (e) => {
+      e.preventDefault();
+      const sName = document.getElementById('tResultStudent').value.trim();
+      const marks = document.getElementById('tResultMarks').value.trim();
+      const status = document.getElementById('tResultStatus').value.trim();
+      academyPortal.studentName = sName;
+      academyPortal.marks = marks;
+      academyPortal.result = status;
+      syncPortalViews();
+      document.getElementById('tResultFeedback').textContent = `Published ${marks} (${status}) for ${sName}.`;
+      e.target.reset();
+    });
+
+    document.getElementById('teacherBatchNoticeForm').addEventListener('submit', (e) => {
+      e.preventDefault();
+      const fname = document.getElementById('tFileTitle').value.trim();
+      const ntext = document.getElementById('tNoticeText').value.trim();
+      if (fname) academyPortal.files.unshift({ name: fname, by: 'Shared by Teacher' });
+      academyPortal.notices.unshift({ head: 'Batch Notice', text: ntext });
+      syncPortalViews();
+      e.target.reset();
+    });
+
+    document.getElementById('adminCourseForm').addEventListener('submit', (e) => {
+      e.preventDefault();
+      const name = document.getElementById('admCourseName').value.trim();
+      const timing = document.getElementById('admCourseTiming').value.trim();
+      const fee = document.getElementById('admCourseFee').value.trim();
+      COURSES.push({
+        name,
+        category: 'Tajweed',
+        level: 'All Levels',
+        timing,
+        fee,
+        syllabus: ['Structured live sessions, shared PPTs/notes & regular assessments']
+      });
+      renderCourseCards();
+      syncPortalViews();
+      document.getElementById('admCourseStatus').textContent = `Added "${name}" (${fee}).`;
+      e.target.reset();
+    });
+
+    document.getElementById('adminGlobalNoticeForm').addEventListener('submit', (e) => {
+      e.preventDefault();
+      const gTxt = document.getElementById('admGlobalNoticeInput').value.trim();
+      academyPortal.notices.unshift({ head: 'Academy Announcement', text: gTxt });
+      syncPortalViews();
+      e.target.reset();
+    });
+
+    // =======================================================================
+    // 9. FAQ ACCORDION, CONTACT FORM & PAYMENT PLACEHOLDER COPY
+    // =======================================================================
+    const faqList = document.getElementById('faqList');
+    FAQS.forEach((f, idx) => {
+      const box = document.createElement('div');
+      box.className = 'card-surface border rounded-2xl overflow-hidden shadow-lux';
+      box.innerHTML = `
+        <button type="button" class="w-full px-5 py-4 text-left flex items-center justify-between gap-4 font-bold text-sm sm:text-base">
+          <span>${f.q}</span>
+          <span class="mono-code text-lg shrink-0">${idx === 0 ? '−' : '+'}</span>
+        </button>
+        <div class="${idx === 0 ? '' : 'hidden'} px-5 pb-4 pt-3 border-t border-[var(--border-soft)] text-xs sm:text-sm text-[var(--text-secondary)] leading-relaxed">
+          ${f.a}
+        </div>
+      `;
+      const btn = box.querySelector('button');
+      const ans = btn.nextElementSibling;
+      const icn = btn.lastElementChild;
+      btn.addEventListener('click', () => {
+        const expanded = !ans.classList.contains('hidden');
+        ans.classList.toggle('hidden');
+        icn.textContent = expanded ? '+' : '−';
+      });
+      faqList.appendChild(box);
+    });
+
+    document.getElementById('contactForm').addEventListener('submit', (e) => {
+      e.preventDefault();
+      const n = document.getElementById('cName').value.trim();
+      const c = document.getElementById('cCourse').value;
+      const fb = document.getElementById('cFeedback');
+      fb.classList.remove('hidden');
+      fb.textContent = `JazakAllahu Khairan, ${n}! Your message regarding "${c}" has been noted. Support responds within 24 working hours.`;
+      e.target.reset();
+    });
+
+    document.getElementById('copyPaymentBtn').addEventListener('click', () => {
+      const copyStr = [
+        'UPI: ' + document.getElementById('upiSlot').textContent,
+        'Bank: ' + document.getElementById('bankSlot').textContent,
+        'IFSC: ' + document.getElementById('ifscSlot').textContent,
+        'Note: ' + document.getElementById('payNoteSlot').textContent
+      ].join(' | ');
+
+      const temp = document.createElement('textarea');
+      temp.value = copyStr;
+      document.body.appendChild(temp);
+      temp.select();
+      try {
+        document.execCommand('copy');
+        document.getElementById('copyPaymentMsg').textContent = 'Payment placeholders copied.';
+      } catch (err) {
+        document.getElementById('copyPaymentMsg').textContent = 'Copy unavailable.';
+      }
+      document.body.removeChild(temp);
+    });
+
+    // =======================================================================
+    // 10. INTERSECTION REVEAL & INITIALIZATION
+    // =======================================================================
+    let countersTriggered = false;
+    const sectionObserver = new IntersectionObserver(
+      (entries) => {
+        entries.forEach(entry => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('visible');
+            if (entry.target.id === 'counters' && !countersTriggered) {
+              countersTriggered = true;
+              animateAcademyCounters();
+            }
+          }
+        });
+      },
+      { threshold: 0.14 }
+    );
+    document.querySelectorAll('.reveal-section').forEach(sec => sectionObserver.observe(sec));
+
+    window.addEventListener('load', () => {
+      document.getElementById('footerYear').textContent = String(new Date().getFullYear());
+      renderCurrentHadith();
+      renderTeacherFilterPills();
+      renderTeacherCards();
+      renderCourseFilterPills();
+      renderCourseCards();
+      syncPortalViews();
+      runOpeningCeremony();
+      animateAcademyCounters();
+      renderCanvases();
+    });
+  </script>
+</body>
+</html>
