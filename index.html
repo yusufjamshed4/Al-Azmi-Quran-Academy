@@ -1963,25 +1963,25 @@ function toggleJitsiEmbed() {
     });
 
     document.getElementById('copyPaymentBtn').addEventListener('click', () => {
-      const copyStr = [
-        'UPI:  '7317254011@ibl,
-        'Bank: ' Indian Post Payment Bank (IPPB),
-        'IFSC: ' IPOS0000001,
-        'Note: ' Payment receipt must send on what's app 
-      ].join(' | ');
+  const copyStr = [
+    'UPI: 7317254011@ibl',
+    'Bank: Indian Post Payment Bank (IPPB)',
+    'IFSC: IPOS0000001',
+    "Note: Payment receipt must send on WhatsApp" 
+  ].join(' | ');
 
-      const temp = document.createElement('textarea');
-      temp.value = copyStr;
-      document.body.appendChild(temp);
-      temp.select();
-      try {
-        document.execCommand('copy');
-        document.getElementById('copyPaymentMsg').textContent = 'Payment placeholders copied.';
-      } catch (err) {
-        document.getElementById('copyPaymentMsg').textContent = 'Copy unavailable.';
-      }
-      document.body.removeChild(temp);
-    });
+  const temp = document.createElement('textarea');
+  temp.value = copyStr;
+  document.body.appendChild(temp);
+  temp.select();
+  try {
+    document.execCommand('copy');
+    document.getElementById('copyPaymentMsg').textContent = 'Payment details copied successfully.';
+  } catch (err) {
+    document.getElementById('copyPaymentMsg').textContent = 'Copy unavailable.';
+  }
+  document.body.removeChild(temp);
+});
 
     // =======================================================================
     // 10. INTERSECTION REVEAL & INITIALIZATION
