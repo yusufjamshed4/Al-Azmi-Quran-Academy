@@ -1824,26 +1824,35 @@
 
     const liveJitsiBox = document.getElementById('liveJitsiBox');
     let jitsiEmbedded = false;
-    function toggleJitsiEmbed() {
-      jitsiEmbedded = !jitsiEmbedded;
-      if (jitsiEmbedded) {
-        liveJitsiBox.innerHTML = `
-          <div class="space-y-2 text-left">
-            <div class="flex items-center justify-between text-xs mono-code">
-              <span class="text-emeraldBright font-bold">● Live Room: meet.jit.si/AlAzmiQuranAcademyClassroom</span>
-              <span class="text-[var(--text-secondary)]">Screen Share Enabled</span>
-            </div>
-            <iframe
-              src="https://meet.jit.si/AlAzmiQuranAcademyClassroom"
-              title="Al Azmi Quran Academy Live Jitsi Room"
-              allow="camera; microphone; fullscreen; display-capture"
-              class="w-full h-64 rounded-xl border border-[var(--border-soft)] bg-black"
-            ></iframe>
-          </div>
-        `;
-        document.getElementById('toggleLiveJitsiBtn').textContent = 'Leave Live Class';
-      } else {
-        } else {
+    const liveJitsiBox = document.getElementById('liveJitsiBox');
+let jitsiEmbedded = false;
+
+function toggleJitsiEmbed() {
+  jitsiEmbedded = !jitsiEmbedded;
+  if (jitsiEmbedded) {
+    liveJitsiBox.innerHTML = `
+      <div class="space-y-2 text-left">
+        <div class="flex items-center justify-between text-xs mono-code">
+          <span class="text-emeraldBright font-bold">● Live Room: meet.jit.si/AlAzmiQuranAcademyClassroom</span>
+          <span class="text-[var(--text-secondary)]">Screen Share Enabled</span>
+        </div>
+        <iframe
+          src="https://meet.jit.si/AlAzmiQuranAcademyClassroom"
+          title="Al Azmi Quran Academy Live Jitsi Room"
+          allow="camera; microphone; fullscreen; display-capture"
+          class="w-full h-64 rounded-xl border border-[var(--border-soft)] bg-black"
+        ></iframe>
+      </div>
+    `;
+    document.getElementById('toggleLiveJitsiBtn').textContent = 'Leave Live Class';
+  } else {
+    liveJitsiBox.innerHTML = `
+      <p class="text-sm font-bold">Live Class &amp; Screen/PPT Explanation Ready</p>
+      <p class="text-xs text-[var(--text-secondary)]">Click "Start / Join Live Class" to open the embedded Jitsi classroom with audio, video, and screen sharing.</p>
+    `;
+    document.getElementById('toggleLiveJitsiBtn').textContent = 'Start / Join Live Class';
+  }
+}
     liveJitsiBox.innerHTML = `
         <p class="text-sm font-bold">Live Class &amp; Screen/PPT Explanation Ready</p>
         <p class="text-xs text-[var(--text-secondary)]">Click "Start / Join Live Class" to open the embedded Jitsi classroom with audio, video, and screen sharing.</p>
