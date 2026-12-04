@@ -1843,13 +1843,13 @@
         `;
         document.getElementById('toggleLiveJitsiBtn').textContent = 'Leave Live Class';
       } else {
-        liveJitsiBox.innerHTML = `
-          <p class="text-sm font-bold">Live Class &amp; Screen/PPT Explanation Ready</p>
-          <p class="text-xs text-[var(--text-secondary)]">Click "Start / Join Live Class" to open the embedded Jitsi classroom with audio, video, and screen sharing.</p>
-        ;
-        document.getElementById('toggleLiveJitsiBtn').textContent = 'Start / Join Live Class';
+        } else {
+    liveJitsiBox.innerHTML = `
+        <p class="text-sm font-bold">Live Class &amp; Screen/PPT Explanation Ready</p>
+        <p class="text-xs text-[var(--text-secondary)]">Click "Start / Join Live Class" to open the embedded Jitsi classroom with audio, video, and screen sharing.</p>
+    `;
+    document.getElementById('toggleLiveJitsiBtn').textContent = 'Start / Join Live Class';
       }
-    }
 
     document.getElementById('toggleLiveJitsiBtn').addEventListener('click', toggleJitsiEmbed);
     document.getElementById('teacherLaunchLiveBtn').addEventListener('click', () => {
