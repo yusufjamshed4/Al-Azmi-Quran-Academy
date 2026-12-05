@@ -1309,7 +1309,28 @@
         ]
       }
     ];
+// ==========================================
+// DATA SAVING LOGIC (LOCAL STORAGE)
+// ==========================================
+function saveDataToBrowser() {
+  localStorage.setItem('alAzmiCourses', JSON.stringify(COURSES));
+  localStorage.setItem('alAzmiPortal', JSON.stringify(academyPortal));
+}
 
+function loadDataFromBrowser() {
+  const savedCourses = localStorage.getItem('alAzmiCourses');
+  const savedPortal = localStorage.getItem('alAzmiPortal');
+  
+  if (savedCourses) {
+    // Agar pehle se save data hai toh purane COURSES ko replace karein
+    COURSES.length = 0; 
+    COURSES.push(...JSON.parse(savedCourses));
+  }
+  if (savedPortal) {
+    // Agar pehle se save data hai toh portal data replace karein
+    Object.assign(academyPortal, JSON.parse(savedPortal));
+  }
+}
     const FAQS = [
       {
         q: 'How do live classes work?',
