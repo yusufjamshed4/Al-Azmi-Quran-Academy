@@ -1769,8 +1769,29 @@
     };
 
     document.querySelectorAll('.role-switch-btn').forEach(btn => {
-      btn.addEventListener('click', () => {
-        const role = btn.dataset.roleTab;
+  btn.addEventListener('click', () => {
+    const role = btn.dataset.roleTab;
+
+    // --- ADMIN PASSWORD CHECK START ---
+    if (role === 'admin') {
+      const enteredPassword = prompt("Enter Admin Password:");
+      if (enteredPassword !== "Yusuf@zm12008") { // <-- Yahan apna password set karein
+        alert("Galat Password! Aap Admin panel mein nahi aa sakte.");
+        return; // Agar password galat hai toh aage nahi badhega
+      }
+    }
+    // --- ADMIN PASSWORD CHECK END ---
+
+    document.getElementById('panelStudent').classList.toggle('hidden', role !== 'student');
+    document.getElementById('panelTeacher').classList.toggle('hidden', role !== 'teacher');
+    document.getElementById('panelAdmin').classList.toggle('hidden', role !== 'admin');
+
+    document.querySelectorAll('.role-switch-btn').forEach(b => {
+      b.className = 'role-switch-btn px-4 py-2 rounded-full tint-surface border text-xs font-semibold';
+    });
+    btn.className = 'role-switch-btn px-4 py-2 rounded-full bg-emeraldMid text-white text-xs font-bold';
+  });
+});
         document.getElementById('panelStudent').classList.toggle('hidden', role !== 'student');
         document.getElementById('panelTeacher').classList.toggle('hidden', role !== 'teacher');
         document.getElementById('panelAdmin').classList.toggle('hidden', role !== 'admin');
