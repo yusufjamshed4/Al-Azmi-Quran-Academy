@@ -135,3 +135,500 @@
   <script src="script.js"></script>
 </body>
 </html>
+
+
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="google-site-verification" content="l-DvtIqGx7B1rk3M3pRy1bFXcfUQDPepWWtRS-n7QwI" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Al Azmi Quran Academy — Qur'an, Tajweed, Hifz, Tarjuma &amp; Tafseer</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Amiri:ital,wght@0,400;0,700;1,400&family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,600;1,9..144,400&family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&family=Noto+Nastaliq+Urdu:wght@400;600;700&display=swap" rel="stylesheet" />
+  
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            cyanAbyss: '#041318', cyanDeep: '#071d24', cyanSurface: '#0b2832', cyanGlow: '#00e5ff', cyanBright: '#22d3ee',
+            goldMetal: '#f5c451', goldWarm: '#eab308', goldPale: '#fde68a', ink: '#041318', muted: '#8ab4c2'
+          },
+          fontFamily: {
+            sans: ['Inter', '-apple-system', 'BlinkMacSystemFont', 'sans-serif'],
+            serif: ['Fraunces', 'Georgia', 'serif'],
+            arabic: ['Amiri', 'Georgia', 'serif'],
+            urdu: ['Noto Nastaliq Urdu', 'Amiri', 'serif'],
+            mono: ['JetBrains Mono', 'monospace']
+          },
+          boxShadow: {
+            lux: '0 20px 48px -16px rgba(0, 229, 255, 0.14), 0 6px 18px -4px rgba(245, 196, 81, 0.14)',
+            float: '0 28px 64px -14px rgba(0, 0, 0, 0.65)'
+          }
+        }
+      }
+    };
+  </script>
+  <style>
+    :root {
+      --bg-page: #041318; --bg-card: #0b2832; --bg-tint: #071d24; --text-primary: #f2fbff;
+      --text-secondary: #9ac2cf; --border-soft: rgba(34, 211, 238, 0.22); --accent-primary: #00e5ff;
+      --accent-gold: #f5c451; --font-active: 'Fraunces', Georgia, serif;
+    }
+    body.modern-font-mode { --font-active: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif; }
+    body.soft-cyan-mode { --bg-page: #071d24; --bg-card: #0e323e; --bg-tint: #09242d; --text-primary: #f7fdff; --text-secondary: #b4d6e2; --border-soft: rgba(245, 196, 81, 0.28); --accent-primary: #22d3ee; --accent-gold: #fde68a; }
+    body { background-color: var(--bg-page); color: var(--text-primary); font-family: var(--font-active); overflow-x: clip; transition: background-color 0.35s ease, color 0.35s ease; }
+    
+    .ui-sans { font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif; }
+    .ui-serif { font-family: 'Fraunces', Georgia, serif; }
+    .arabic-calligraphy { font-family: 'Amiri', Georgia, serif; line-height: 1.95; }
+    .urdu-nastaliq { font-family: 'Noto Nastaliq Urdu', 'Amiri', serif; direction: rtl; line-height: 2.25; }
+    .mono-code { font-family: 'JetBrains Mono', monospace; }
+    
+    .card-surface { background-color: var(--bg-card); border-color: var(--border-soft); }
+    .tint-surface { background-color: var(--bg-tint); border-color: var(--border-soft); }
+    .goldencyan-cta { background: linear-gradient(135deg, #00c8e6 0%, #0284c7 52%, #d99b16 100%); color: #041318; font-weight: 800; }
+    .gold-cyan-text { background: linear-gradient(90deg, #fde68a 0%, #f5c451 45%, #22d3ee 100%); -webkit-background-clip: text; background-clip: text; color: transparent; }
+
+    @keyframes specFloat { 0%, 100% { transform: translateY(0px) scale(1); } 50% { transform: translateY(-3px) scale(1.03); } }
+    @keyframes specShimmer { 0% { background-position: 0% 50%; } 50% { background-position: 100% 50%; } 100% { background-position: 0% 50%; } }
+    .spec-badge-anim { background: linear-gradient(120deg, rgba(245, 196, 81, 0.2), rgba(0, 229, 255, 0.22), rgba(245, 196, 81, 0.2)); background-size: 220% 220%; border: 1px solid rgba(245, 196, 81, 0.45); animation: specFloat 3.2s ease-in-out infinite, specShimmer 5s ease infinite; }
+
+    .reveal-section { opacity: 0; transform: translateY(22px); transition: opacity 0.7s cubic-bezier(0.22, 1, 0.36, 1), transform 0.7s cubic-bezier(0.22, 1, 0.36, 1); }
+    .reveal-section.visible { opacity: 1; transform: translateY(0); }
+
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+
+    .featured-card {
+      flex: 0 0 85%; scroll-snap-align: start; transition: transform 0.3s ease, box-shadow 0.3s ease;
+      background-color: var(--bg-card); border-color: var(--border-soft);
+    }
+    @media (min-width: 768px) { .featured-card { flex: 0 0 45%; } }
+    @media (min-width: 1024px) { .featured-card { flex: 0 0 32%; } }
+    .featured-card:hover { transform: translateY(-4px); box-shadow: 0 24px 48px -12px rgba(0, 229, 255, 0.15); }
+
+    .bg-tajweed { background: linear-gradient(135deg, #1e3a8a, #0f172a); }
+    .bg-hadith { background: linear-gradient(135deg, #14532d, #022c22); }
+    .bg-nazra { background: linear-gradient(135deg, #4c1d95, #2e1065); }
+    .bg-fiqh { background: linear-gradient(135deg, #831843, #4c0519); }
+    .bg-hifz { background: linear-gradient(135deg, #0f766e, #042f2e); }
+    .bg-default { background: linear-gradient(135deg, #1e40af, #1e3a8a); }
+
+    @media print { header, footer, #openingCeremonyOverlay, #enrollDrawer, #briefModal, #ambientCanvas { display: none !important; } body { background: #ffffff !important; color: #000000 !important; } }
+  </style>
+</head>
+<body class="antialiased selection:bg-cyanGlow selection:text-cyanAbyss">
+  <canvas id="ambientCanvas" class="fixed inset-0 w-full h-full pointer-events-none z-0 opacity-85"></canvas>
+
+  <div id="openingCeremonyOverlay" class="fixed inset-0 z-50 flex flex-col items-center justify-center px-4 sm:px-8 text-white transition-opacity duration-500" style="background: radial-gradient(circle at 50% 18%, #0d3644 0%, #051820 62%, #020c10 100%);">
+    <div class="w-full max-w-4xl flex items-center justify-between gap-3 mb-6 ui-sans">
+      <span id="ceremonyStepPill" class="px-3.5 py-1.5 rounded-full bg-cyanSurface/90 border border-goldMetal/45 text-xs mono-code text-goldPale">Phase 1 / 3 · Welcome</span>
+      <button id="skipIntroBtn" class="px-4 py-1.5 rounded-full bg-white/10 hover:bg-white/20 border border-cyanBright/40 text-xs font-semibold text-cyanBright transition">Skip / Enter Academy →</button>
+    </div>
+    <div class="w-full max-w-2xl rounded-3xl bg-cyanSurface/85 border border-goldMetal/35 backdrop-blur-md p-6 sm:p-10 shadow-float text-center">
+      <div class="mx-auto w-14 h-14 sm:w-16 sm:h-16 rounded-2xl bg-cyanDeep border border-goldMetal/50 flex items-center justify-center mb-5">
+        <svg class="w-10 h-10" viewBox="0 0 64 64" fill="none"><path d="M32 6L38.2 14.6L48.8 14.2L48.8 24.8L57.4 31L48.8 37.2L48.8 47.8L38.2 47.4L32 56L25.8 47.4L15.2 47.8L15.2 37.2L6.6 31L15.2 24.8L15.2 14.2L25.8 14.6L32 6Z" stroke="#f5c451" stroke-width="2.4" fill="rgba(0,229,255,0.14)"/><path d="M20 44V28C20 21.373 25.373 16 32 16C38.627 16 44 21.373 44 28V44" stroke="#22d3ee" stroke-width="2.5" stroke-linecap="round"/><circle cx="32" cy="28" r="4" fill="#fde68a"/></svg>
+      </div>
+      <div id="ceremonyActiveSlot" class="min-h-[210px] flex flex-col items-center justify-center space-y-3"></div>
+      <div class="max-w-xs mx-auto mt-6"><div class="w-full h-1.5 rounded-full bg-white/15 overflow-hidden"><div id="ceremonyProgressBar" class="h-full bg-gradient-to-r from-goldMetal to-cyanGlow transition-all duration-300" style="width: 33%;"></div></div></div>
+    </div>
+  </div>
+
+  <header id="top" class="sticky top-0 z-30 backdrop-blur-md bg-[var(--bg-page)]/88 border-b border-[var(--border-soft)] ui-sans">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-10 h-16 flex items-center justify-between gap-2">
+      <a href="#top" class="flex items-center gap-2.5 shrink-0 group">
+        <span class="w-9 h-9 rounded-xl bg-cyanSurface text-goldPale border border-goldMetal/45 flex items-center justify-center shadow-sm group-hover:scale-105 transition-transform">
+          <svg class="w-6 h-6" viewBox="0 0 64 64" fill="none"><path d="M32 6L38.2 14.6L48.8 14.2L48.8 24.8L57.4 31L48.8 37.2L48.8 47.8L38.2 47.4L32 56L25.8 47.4L15.2 47.8L15.2 37.2L6.6 31L15.2 24.8L15.2 14.2L25.8 14.6L32 6Z" stroke="#f5c451" stroke-width="2.4" fill="rgba(0,229,255,0.15)"/><path d="M20 44V28C20 21.373 25.373 16 32 16C38.627 16 44 21.373 44 28V44" stroke="#22d3ee" stroke-width="2.5" stroke-linecap="round"/><circle cx="32" cy="28" r="4" fill="#fde68a"/></svg>
+        </span>
+        <div class="leading-tight">
+          <span class="block text-xs sm:text-sm font-extrabold tracking-tight">Al Azmi Quran Academy</span>
+          <span class="hidden md:block text-[11px] text-[var(--text-secondary)]">Qur'an · Tajweed · Hifz · Tarjuma &amp; Tafseer</span>
+        </div>
+      </a>
+      <nav class="hidden lg:flex items-center gap-1 rounded-full tint-surface border p-1 text-xs font-medium">
+        <a href="#about" class="px-3 py-1.5 rounded-full hover:bg-[var(--bg-card)] transition">About</a>
+        <a href="#teachers" class="px-3 py-1.5 rounded-full hover:bg-[var(--bg-card)] transition">Teachers</a>
+        <a href="#featured-courses" class="px-3 py-1.5 rounded-full hover:bg-[var(--bg-card)] transition">Courses</a>
+        <a href="#portals" class="px-3 py-1.5 rounded-full hover:bg-[var(--bg-card)] transition">Portals</a>
+        <a href="#contact" class="px-3 py-1.5 rounded-full hover:bg-[var(--bg-card)] transition">Contact</a>
+      </nav>
+      <div class="flex items-center gap-1.5 sm:gap-2 shrink-0">
+        <button id="replayOpeningBtn" type="button" class="hidden sm:inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full tint-surface border text-xs font-semibold hover:border-cyanBright transition"><span>↻ Opening</span></button>
+        <button id="fontToggleBtn" type="button" class="hidden md:inline-flex items-center gap-1 px-3 py-1.5 rounded-full tint-surface border text-xs font-semibold hover:border-cyanBright transition"><span id="fontModeLabel">Font: Serif</span></button>
+        <a href="#contact" class="inline-flex items-center gap-1.5 px-3.5 sm:px-4 py-2 rounded-full goldencyan-cta text-xs hover:opacity-95 transition shadow-sm"><span>Enroll Now</span><span>→</span></a>
+      </div>
+    </div>
+  </header>
+
+  <main class="relative z-10">
+    <section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-10 pt-6 pb-10 sm:pt-9 sm:pb-14">
+      <div class="border-b border-[var(--border-soft)] pb-7 sm:pb-10 flex flex-col md:flex-row md:items-end justify-between gap-6">
+        <div>
+          <p class="text-xs ui-sans uppercase tracking-[0.2em] text-goldPale mb-2">أكاديمية الأزمي للقرآن الكريم</p>
+          <h1 class="text-4xl sm:text-6xl lg:text-7xl font-extrabold tracking-tight leading-[0.96]">Al Azmi <span class="italic font-normal gold-cyan-text">Quran</span> Academy</h1>
+        </div>
+        <div class="flex items-center gap-3 card-surface border rounded-2xl px-4 py-3 shadow-lux shrink-0">
+          <div class="w-11 h-11 rounded-xl bg-cyanAbyss text-goldPale border border-goldMetal/40 flex items-center justify-center shrink-0"><svg class="w-7 h-7" viewBox="0 0 64 64" fill="none"><path d="M32 6L38.2 14.6L48.8 14.2L48.8 24.8L57.4 31L48.8 37.2L48.8 47.8L38.2 47.4L32 56L25.8 47.4L15.2 47.8L15.2 37.2L6.6 31L15.2 24.8L15.2 14.2L25.8 14.6L32 6Z" stroke="#f5c451" stroke-width="2.4" fill="rgba(0,229,255,0.16)"/><path d="M20 44V28C20 21.373 25.373 16 32 16C38.627 16 44 21.373 44 28V44" stroke="#22d3ee" stroke-width="2.5" stroke-linecap="round"/><circle cx="32" cy="28" r="4" fill="#fde68a"/></svg></div>
+          <div class="ui-sans"><div class="text-xs font-extrabold text-goldPale">Al Azmi Emblem</div><div class="text-[11px] text-[var(--text-secondary)]">Golden &amp; Cyan Mihrab Geometry</div></div>
+        </div>
+      </div>
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 pt-6 items-start">
+        <div class="lg:col-span-5"><p class="text-lg sm:text-xl font-bold leading-snug">جدید لائیو کلاسز اور مکمل نوٹس کے ساتھ، قرآن و اسلامیات کی منظم تعلیم۔</p></div>
+        <div class="lg:col-span-7 text-sm sm:text-[15px] text-[var(--text-secondary)] leading-relaxed">From Qaida &amp; Nazra fluency and Makharij/Tajweed precision to Hifz revision and Tarjuma &amp; Tafseer—every learner gets step-by-step guidance, attendance &amp; study-minute tracking, exam results, and direct support.</div>
+      </div>
+    </section>
+
+    <section id="hadith" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-10 pb-12 sm:pb-16">
+      <div class="card-surface border rounded-3xl overflow-hidden shadow-lux">
+        <div class="p-6 sm:p-8 border-b border-[var(--border-soft)]">
+          <div class="flex flex-wrap items-center justify-between gap-3 mb-5 ui-sans">
+            <div class="flex items-center gap-2.5"><span class="w-2.5 h-2.5 rounded-full bg-goldMetal"></span><span class="text-xs mono-code uppercase tracking-wider font-bold text-goldPale">Hadith of the Day · حدیثِ نبوی ﷺ</span><span id="hadithRefPill" class="text-xs px-3 py-0.5 rounded-full tint-surface border font-semibold text-cyanBright">Sahih al-Bukhari · 5027</span></div>
+            <div class="flex items-center gap-2"><span id="hadithCounterPill" class="text-xs mono-code text-[var(--text-secondary)]">1 / 4</span><button id="prevHadithBtn" class="px-3.5 py-1.5 rounded-full tint-surface border text-xs font-semibold hover:border-cyanBright transition">← Prev</button><button id="nextHadithBtn" class="px-3.5 py-1.5 rounded-full goldencyan-cta text-xs hover:opacity-95 transition">Next Hadith →</button></div>
+          </div>
+          <div class="space-y-3.5">
+            <p id="hadithArabicDisplay" class="arabic-calligraphy text-3xl sm:text-5xl font-bold text-right text-goldPale" dir="rtl">خَيْرُكُمْ مَنْ تَعَلَّمَ الْقُرْآنَ وَعَلَّمَهُ</p>
+            <p id="hadithTranslitDisplay" class="ui-sans text-xs sm:text-sm italic text-cyanBright">Khayrukum man ta'allamal-Qur'ana wa 'allamahu</p>
+            <p id="hadithUrduDisplay" class="urdu-nastaliq text-xl sm:text-2xl font-semibold text-white">تم میں سب سے بہتر وہ شخص ہے جو قرآن سیکھے اور سکھائے۔</p>
+            <p id="hadithMeaningDisplay" class="ui-sans text-sm sm:text-base text-[var(--text-secondary)] leading-relaxed">"The best among you are those who learn the Qur'an and teach it."</p>
+          </div>
+        </div>
+        <div class="relative h-28 sm:h-32 bg-cyanAbyss overflow-hidden"><canvas id="hadithInnerCanvas" class="w-full h-full block"></canvas></div>
+      </div>
+    </section>
+
+    <section id="counters" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-10 pb-14 sm:pb-20 reveal-section">
+      <div class="card-surface border rounded-3xl p-6 sm:p-8 shadow-lux">
+        <div class="flex flex-wrap items-center justify-between gap-3 mb-6 ui-sans"><div><span class="text-xs mono-code uppercase tracking-widest text-cyanBright">Academy Growth Counters</span><h2 class="text-2xl sm:text-3xl font-extrabold tracking-tight mt-0.5">Learners &amp; Graduates Across Batches</h2></div><button id="replayCountersBtn" class="px-3.5 py-1.5 rounded-full tint-surface border text-xs font-semibold hover:border-goldMetal transition">↻ Replay Counter (Tap)</button></div>
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-5 ui-sans">
+          <div class="p-6 rounded-2xl tint-surface border text-center"><div class="text-4xl sm:text-6xl font-black tracking-tight text-cyanGlow"><span id="studentsCounterVal">0</span></div><div class="text-sm font-extrabold mt-2">Students Enrolled</div></div>
+          <div class="p-6 rounded-2xl tint-surface border text-center"><div class="text-4xl sm:text-6xl font-black tracking-tight text-goldMetal"><span id="alumniCounterVal">0</span>+</div><div class="text-sm font-extrabold mt-2">Alumni</div></div>
+          <div class="p-6 rounded-2xl tint-surface border text-center"><div class="text-4xl sm:text-6xl font-black tracking-tight text-goldPale"><span id="coursesCounterVal">0</span>+</div><div class="text-sm font-extrabold mt-2">Structured Tracks &amp; Batches</div></div>
+        </div>
+      </div>
+    </section>
+
+    <section id="about" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-10 py-14 sm:py-20 border-t border-[var(--border-soft)] reveal-section">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+        <div class="lg:col-span-5 space-y-4"><p class="text-xs mono-code uppercase tracking-widest text-goldPale">01 · About Al Azmi Quran Academy</p><h2 class="text-3xl sm:text-5xl font-extrabold tracking-tight leading-[1.05]">Aasan, structured aur yaqeen-bakhsh Qur'ani taleem.</h2></div>
+        <div class="lg:col-span-7 grid grid-cols-1 sm:grid-cols-2 gap-4 ui-sans">
+          <div class="card-surface border rounded-3xl p-6 shadow-lux space-y-2"><span class="text-[11px] mono-code uppercase text-cyanBright font-bold">Mission</span><h3 class="text-lg font-extrabold">Clear &amp; Step-by-Step Learning</h3></div>
+          <div class="card-surface border rounded-3xl p-6 shadow-lux space-y-2"><span class="text-[11px] mono-code uppercase text-goldMetal font-bold">Vision</span><h3 class="text-lg font-extrabold">Lasting Bond With the Qur'an</h3></div>
+        </div>
+      </div>
+    </section>
+
+    <section id="teachers" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-10 py-14 sm:py-20 border-t border-[var(--border-soft)] reveal-section">
+      <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-10">
+        <div><p class="text-xs mono-code uppercase tracking-widest text-[var(--text-secondary)] mb-2">02 · Dedicated Teachers &amp; Specialists</p><h2 class="text-3xl sm:text-5xl font-extrabold tracking-tight leading-[1.05]">Meet our dedicated teachers.</h2></div>
+      </div>
+      <div id="teachersShowcaseGrid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 ui-sans"></div>
+    </section>
+
+    <section id="featured-courses" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-10 py-14 sm:py-20 border-t border-[var(--border-soft)] reveal-section ui-sans">
+      <div class="mb-8">
+        <p class="text-xs mono-code uppercase tracking-widest text-cyanBright mb-2">03 · Featured Curriculum</p>
+        <h2 class="text-3xl sm:text-5xl font-extrabold tracking-tight leading-[1.05]">Explore our core tracks.</h2>
+      </div>
+      <div id="featuredFilterGroup" class="flex flex-wrap gap-2 mb-8"></div>
+      <div class="relative"><div id="featuredCarousel" class="flex overflow-x-auto snap-x snap-mandatory gap-6 pb-6 scroll-smooth no-scrollbar"></div></div>
+      <div class="flex items-center justify-between mt-6">
+        <div class="flex items-center gap-3 text-sm font-extrabold mono-code"><span id="carouselCurrentIndex">01</span><span class="text-[var(--text-secondary)]">/</span><span id="carouselTotalIndex">06</span></div>
+        <div class="flex items-center gap-2">
+          <button type="button" id="carouselPrevBtn" class="w-10 h-10 rounded-full card-surface border border-[var(--border-soft)] flex items-center justify-center hover:border-cyanBright transition"><svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7"></path></svg></button>
+          <button type="button" id="carouselNextBtn" class="w-10 h-10 rounded-full goldencyan-cta flex items-center justify-center hover:opacity-90 transition shadow-sm"><svg class="w-5 h-5 text-cyanAbyss" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"></path></svg></button>
+        </div>
+      </div>
+    </section>
+
+    <section id="portals" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-10 py-14 sm:py-20 border-t border-[var(--border-soft)] reveal-section ui-sans">
+      <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-8">
+        <div><p class="text-xs mono-code uppercase tracking-widest text-[var(--text-secondary)] mb-2">04 · Academy Portals</p><h2 class="text-3xl sm:text-5xl font-extrabold tracking-tight leading-[1.05]">Student, Teacher &amp; Admin Portals.</h2></div>
+        <div class="flex flex-wrap gap-2">
+          <button type="button" data-role-tab="student" class="role-switch-btn px-4 py-2 rounded-full bg-cyanBright text-cyanAbyss font-bold text-xs">Student Portal</button>
+          <button type="button" data-role-tab="teacher" class="role-switch-btn px-4 py-2 rounded-full tint-surface border text-xs font-semibold">Teacher Portal</button>
+          <button type="button" data-role-tab="admin" class="role-switch-btn px-4 py-2 rounded-full tint-surface border text-xs font-semibold">Admin Portal</button>
+        </div>
+      </div>
+
+      <div class="card-surface border rounded-3xl p-6 sm:p-8 shadow-lux">
+        <div id="panelStudent" class="space-y-6">
+          <div class="p-4 rounded-2xl tint-surface border flex flex-col md:flex-row md:items-center justify-between gap-4">
+            <div><div id="studentGreeting" class="text-sm font-extrabold">Student: Amina Khatoon</div><div id="studentBatchInfo" class="text-xs text-[var(--text-secondary)]">Courses: Tajweed &amp; Makharij Mastery</div></div>
+            <form id="studentAuthForm" class="flex flex-wrap items-center gap-2"><input id="studentRegisterInput" type="text" placeholder="Student name" class="px-3.5 py-1.5 rounded-full card-surface border text-xs focus:outline-none" /><button type="submit" class="px-4 py-1.5 rounded-full bg-cyanBright text-cyanAbyss text-xs font-bold">Login</button></form>
+          </div>
+          <div class="grid grid-cols-2 lg:grid-cols-4 gap-4">
+            <div class="p-4 rounded-2xl tint-surface border"><span class="text-[10px] mono-code uppercase text-[var(--text-secondary)]">Attended</span><div id="stAttendedVal" class="text-2xl font-black mt-1">26 / 28</div></div>
+            <div class="p-4 rounded-2xl tint-surface border"><span class="text-[10px] mono-code uppercase text-[var(--text-secondary)]">Minutes</span><div id="stMinutesVal" class="text-2xl font-black mt-1">1,290</div><button id="stAddMinutesBtn" class="text-[11px] font-bold underline mt-0.5">+ 15 min</button></div>
+            <div class="p-4 rounded-2xl tint-surface border"><span class="text-[10px] mono-code uppercase text-[var(--text-secondary)]">Marks</span><div id="stMarksVal" class="text-2xl font-black mt-1">94 / 100</div></div>
+            <div class="p-4 rounded-2xl tint-surface border"><span class="text-[10px] mono-code uppercase text-[var(--text-secondary)]">Result</span><div id="stResultVal" class="text-lg font-black mt-1 text-cyanBright">Passed</div></div>
+          </div>
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+            <div class="lg:col-span-7 p-5 rounded-2xl tint-surface border space-y-4">
+              <div class="flex justify-between"><h3 class="text-lg font-extrabold">Live Class</h3><button id="toggleLiveJitsiBtn" class="px-3.5 py-1.5 rounded-full bg-cyanBright text-cyanAbyss text-xs font-bold">Join</button></div>
+              <div id="liveJitsiBox" class="rounded-2xl border p-5 text-center"><p class="text-sm font-bold">Ready</p></div>
+              <div><h4 class="text-xs font-bold mb-2">Files</h4><div id="studentFilesList" class="space-y-2"></div></div>
+            </div>
+            <div class="lg:col-span-5 space-y-4">
+              <div class="p-5 rounded-2xl tint-surface border"><h4 class="text-sm font-extrabold mb-2">Courses</h4><ul id="studentCourseList" class="space-y-2 text-xs"></ul></div>
+              <div class="p-5 rounded-2xl tint-surface border"><h4 class="text-sm font-extrabold mb-2">Notices</h4><div id="studentNoticeList" class="space-y-2 text-xs"></div></div>
+            </div>
+          </div>
+        </div>
+        <div id="panelTeacher" class="hidden space-y-6">
+          <div class="p-4 rounded-2xl tint-surface border flex justify-between"><h3 class="text-lg font-extrabold">Teacher</h3><button id="teacherQuickPptBtn" class="px-4 py-2 rounded-full card-surface border text-xs font-semibold">+ Upload PPT</button></div>
+          <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+            <form id="teacherResultForm" class="p-5 rounded-2xl tint-surface border space-y-3"><h4 class="text-base font-extrabold">Publish Result</h4><input id="tResultStudent" type="text" required placeholder="Student name" class="w-full p-2 rounded border text-sm" /><input id="tResultMarks" type="text" required placeholder="Marks" class="w-full p-2 rounded border text-sm" /><input id="tResultStatus" type="text" required placeholder="Result" class="w-full p-2 rounded border text-sm" /><button type="submit" class="px-4 py-2 rounded-full bg-cyanBright text-cyanAbyss text-xs font-bold">Publish</button></form>
+          </div>
+        </div>
+        <div id="panelAdmin" class="hidden space-y-6">
+          <form id="adminCourseForm" class="p-5 rounded-2xl tint-surface border space-y-3 max-w-md"><h4 class="text-base font-extrabold">Add Course</h4><input id="admCourseName" type="text" required placeholder="Course name" class="w-full p-2 rounded border text-sm" /><input id="admCourseTiming" type="text" required placeholder="Timing" class="w-full p-2 rounded border text-sm" /><input id="admCourseFee" type="text" required placeholder="Fee" class="w-full p-2 rounded border text-sm" /><button type="submit" class="px-4 py-2 rounded-full bg-cyanBright text-cyanAbyss text-xs font-bold">+ Add</button><p id="admCourseStatus" class="text-xs font-semibold text-cyanBright"></p></form>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="relative z-10 border-t py-12 text-center text-xs text-[var(--text-secondary)]">
+    <p class="font-bold text-goldPale mb-2">Developed by Yusuf Jamshed</p>
+    <p>Al Azmi Quran Academy · <span id="footerYear">2026</span></p>
+  </footer>
+
+  <div id="enrollDrawer" class="fixed inset-0 z-50 hidden bg-black/55 flex items-center justify-center p-4">
+    <div class="w-full max-w-2xl bg-[var(--bg-card)] border rounded-3xl p-6 relative">
+      <button id="closeDrawerBtn" class="w-8 h-8 rounded-full bg-red-500 text-white float-right">✕</button>
+      <span id="drawerCourseTag" class="inline-block text-[11px] mono-code px-3 py-1 rounded-full bg-gray-800 mb-2"></span>
+      <h3 id="drawerCourseTitle" class="text-2xl font-black"></h3>
+      <p id="drawerCourseFee" class="text-lg font-extrabold text-cyanBright mt-3"></p>
+      <ul id="drawerCoursePoints" class="list-disc pl-5 space-y-1.5 text-sm mt-4"></ul>
+    </div>
+  </div>
+
+  <script>
+    // DATA INIT (V2 to prevent old cache crashes)
+    let COURSES = [
+      { name: 'Tajweed & Makharij Mastery', category: 'Tajweed', level: 'Foundation', timing: 'Tue–Sat', fee: '₹650 / month', tag: 'Award Winner', syllabus: ['Makharij rules', 'Noon Sakin', 'Post-class PPTs'] },
+      { name: 'Hadith & Sunnah Studies', category: 'Hadith', level: 'Beginner', timing: 'Mon–Wed', fee: '₹500 / month', tag: 'New Track', syllabus: ['Authentic traditions', 'Daily practices'] },
+      { name: 'Fluent Nazra & Qaida', category: 'Nazra', level: 'Beginner', timing: 'Mon–Fri', fee: '₹500 / month', tag: 'Beginner', syllabus: ['Letter shapes', 'Daily practice'] },
+      { name: 'Essential Fiqh & Faraid', category: 'Fiqh', level: 'All Levels', timing: 'Sat–Sun', fee: '₹550 / month', tag: 'Specialized', syllabus: ['Practical jurisprudence', 'Rules of prayer'] },
+      { name: 'Hifz-ul-Quran Track', category: 'Hifz', level: 'Advanced', timing: 'Morning', fee: '₹800 / month', tag: 'Advanced', syllabus: ['Sabaq tracking', 'Oral evaluation'] },
+      { name: 'Quran Tafseer & Tarjuma', category: 'Tafseer', level: 'Youth', timing: 'Fri–Sun', fee: '₹700 / month', tag: 'Deep Dive', syllabus: ['Word-for-word', 'Context & Commentary'] }
+    ];
+    let academyPortal = { studentName: 'Amina', attended: 26, total: 28, minutes: 1290, marks: '94', result: 'Passed', files: [{ name: 'Tajweed Slides.pdf', by: 'Qari Tariq' }], notices: [{ head: 'Live Class', text: 'Join on time.' }], courses: ['Tajweed'] };
+    
+    const ADMIN_PASSWORD = "Yusuf@zm12008";
+    const HADITHS = [
+      { ref: 'Sahih al-Bukhari · 5027', arabic: 'خَيْرُكُمْ مَنْ تَعَلَّمَ الْقُرْآنَ وَعَلَّمَهُ', translit: "Khayrukum man ta'allamal...", urdu: 'تم میں سب سے بہتر...', meaning: '"The best among you..."' },
+      { ref: 'Sahih Muslim · 804', arabic: 'اقْرَءُوا الْقُرْآنَ فَإِنَّهُ يَأْتِي...', translit: "Iqra'ul-Qur'ana...", urdu: 'قرآن پڑھا کرو...', meaning: '"Recite the Qur\'an..."' }
+    ];
+
+    // SAFE STORAGE
+    function saveData() { try { localStorage.setItem('alAzmiCoursesV2', JSON.stringify(COURSES)); localStorage.setItem('alAzmiPortalV2', JSON.stringify(academyPortal)); } catch(e) {} }
+    function loadData() {
+      try {
+        const c = localStorage.getItem('alAzmiCoursesV2'); if(c) { const p = JSON.parse(c); if(Array.isArray(p)) { COURSES.length = 0; COURSES.push(...p); } }
+        const p = localStorage.getItem('alAzmiPortalV2'); if(p) { const d = JSON.parse(p); if(d) Object.assign(academyPortal, d); }
+      } catch(e) { console.log('Old data ignored'); }
+    }
+
+    // OPENING CEREMONY
+    const phases = [
+      { pill: 'Phase 1 / 3 · Welcome', progress: '33%', kicker: 'Welcome', arabic: 'أَهْلًا وَسَهْلًا بِكُمْ', translit: 'Ahlan wa sahlan', urdu: 'خوش آمدید' },
+      { pill: 'Phase 2 / 3 · A\'udhu', progress: '66%', kicker: 'Refuge', arabic: 'أَعُوذُ بِاللَّهِ مِنَ الشَّيْطَانِ الرَّجِيمِ', translit: "A'udhu billahi...", urdu: 'میں پناہ مانگتا ہوں' },
+      { pill: 'Phase 3 / 3 · Bismillah', progress: '100%', kicker: 'Bismillah', arabic: 'بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ', translit: 'Bismillahir...', urdu: 'شروع اللہ کے نام سے' }
+    ];
+    let cTimers = [];
+    function renderPhase(i) {
+      const p = phases[i];
+      document.getElementById('ceremonyStepPill').textContent = p.pill;
+      document.getElementById('ceremonyProgressBar').style.width = p.progress;
+      document.getElementById('ceremonyActiveSlot').innerHTML = `<p class="text-xs text-cyanBright">${p.kicker}</p><p class="arabic-calligraphy text-3xl text-goldPale my-2" dir="rtl">${p.arabic}</p><p class="text-sm italic text-cyanBright">${p.translit}</p><p class="urdu-nastaliq text-xl text-white">${p.urdu}</p>`;
+    }
+    function closeCeremony() { cTimers.forEach(clearTimeout); const o = document.getElementById('openingCeremonyOverlay'); o.classList.add('opacity-0'); setTimeout(() => o.classList.add('hidden'), 500); }
+    function runCeremony() {
+      cTimers.forEach(clearTimeout); const o = document.getElementById('openingCeremonyOverlay'); o.classList.remove('hidden', 'opacity-0');
+      renderPhase(0);
+      cTimers.push(setTimeout(() => renderPhase(1), 2400));
+      cTimers.push(setTimeout(() => renderPhase(2), 4800));
+      cTimers.push(setTimeout(closeCeremony, 8200));
+    }
+    document.getElementById('skipIntroBtn').addEventListener('click', closeCeremony);
+    document.getElementById('replayOpeningBtn').addEventListener('click', runCeremony);
+
+    // HADITH
+    let hIdx = 0;
+    function renderHadith() {
+      const h = HADITHS[hIdx];
+      document.getElementById('hadithRefPill').textContent = h.ref;
+      document.getElementById('hadithArabicDisplay').textContent = h.arabic;
+      document.getElementById('hadithTranslitDisplay').textContent = h.translit;
+      document.getElementById('hadithUrduDisplay').textContent = h.urdu;
+      document.getElementById('hadithMeaningDisplay').textContent = h.meaning;
+    }
+    document.getElementById('nextHadithBtn').onclick = () => { hIdx = (hIdx + 1) % HADITHS.length; renderHadith(); };
+    document.getElementById('prevHadithBtn').onclick = () => { hIdx = (hIdx - 1 + HADITHS.length) % HADITHS.length; renderHadith(); };
+
+    // CANVAS
+    function startCanvas() {
+      const hC = document.getElementById('hadithInnerCanvas'); if(hC) {
+        const ctx = hC.getContext('2d'); let w = hC.width = hC.offsetWidth; let h = hC.height = hC.offsetHeight;
+        let t = 0; function d() { t+=0.03; ctx.clearRect(0,0,w,h); for(let i=0; i<3; i++){ ctx.beginPath(); for(let x=0; x<w; x+=10){ const y = h/2 + Math.sin(x*0.02 + t*(1+i*0.2))*(10+i*4); if(x===0) ctx.moveTo(x,y); else ctx.lineTo(x,y); } ctx.strokeStyle = i===0 ? 'rgba(245,196,81,0.5)' : 'rgba(0,229,255,0.3)'; ctx.lineWidth=2; ctx.stroke(); } requestAnimationFrame(d); } d();
+      }
+      const aC = document.getElementById('ambientCanvas'); if(aC) {
+        const ctx = aC.getContext('2d'); let w = aC.width = window.innerWidth; let h = aC.height = window.innerHeight;
+        const o = Array.from({length: 40}, () => ({ x: Math.random()*w, y: Math.random()*h, r: Math.random()*2+1, dx: (Math.random()-0.5)*0.4, dy: (Math.random()-0.5)*0.4, g: Math.random()>0.5 }));
+        function d() { ctx.clearRect(0,0,w,h); o.forEach(i => { i.x+=i.dx; i.y+=i.dy; if(i.x<0||i.x>w) i.dx*=-1; if(i.y<0||i.y>h) i.dy*=-1; ctx.beginPath(); ctx.arc(i.x,i.y,i.r,0,Math.PI*2); ctx.fillStyle = i.g ? 'rgba(245,196,81,0.15)' : 'rgba(0,229,255,0.12)'; ctx.fill(); }); requestAnimationFrame(d); } d();
+      }
+    }
+
+    // COUNTERS
+    function animateCounters() {
+      const dur = 1500, st = performance.now();
+      function tick(now) {
+        const p = Math.min(1, (now-st)/dur), e = 1 - Math.pow(1-p, 3);
+        document.getElementById('studentsCounterVal').textContent = Math.round(e*1000);
+        document.getElementById('alumniCounterVal').textContent = Math.round(e*100);
+        document.getElementById('coursesCounterVal').textContent = Math.round(e*COURSES.length);
+        if(p<1) requestAnimationFrame(tick);
+      }
+      requestAnimationFrame(tick);
+    }
+    document.getElementById('replayCountersBtn').onclick = animateCounters;
+
+    // TEACHERS
+    function renderTeachers() {
+      const grid = document.getElementById('teachersShowcaseGrid');
+      const t = [
+        { name: 'Qari Tariq', spec: 'Tajweed Specialist', icon: '🎙️' },
+        { name: 'Muallim Zubair', spec: 'Nazra Specialist', icon: '📖' },
+        { name: 'Hafiz Salman', spec: 'Hifz Specialist', icon: '🕌' },
+        { name: 'Ustadha Maryam', spec: 'Tafseer Specialist', icon: '✨' }
+      ];
+      grid.innerHTML = t.map(x => `<div class="card-surface border rounded-3xl p-6 shadow-lux"><div class="text-4xl mb-4">${x.icon}</div><h3 class="text-lg font-extrabold">${x.name}</h3><div class="spec-badge-anim inline-block px-3 py-1 rounded-full text-[11px] font-bold mt-2">${x.spec}</div></div>`).join('');
+    }
+
+    // CAROUSEL
+    let activeFilter = 'All';
+    const fGroup = document.getElementById('featuredFilterGroup');
+    const fCarousel = document.getElementById('featuredCarousel');
+    const cCur = document.getElementById('carouselCurrentIndex');
+    const cTot = document.getElementById('carouselTotalIndex');
+
+    function getGrad(cat) {
+      if(cat==='Tajweed') return 'bg-tajweed'; if(cat==='Hadith') return 'bg-hadith'; if(cat==='Nazra') return 'bg-nazra'; if(cat==='Fiqh') return 'bg-fiqh'; if(cat==='Hifz') return 'bg-hifz'; return 'bg-default';
+    }
+
+    function renderCourses() {
+      const cats = ['All', ...new Set(COURSES.map(c => c.category))];
+      fGroup.innerHTML = cats.map(c => `<button data-filter="${c}" class="filter-btn px-4 py-2 rounded-full text-xs font-semibold ${activeFilter===c?'bg-cyanBright text-cyanAbyss':'tint-surface border text-[var(--text-secondary)]'}">${c}</button>`).join('');
+      fGroup.querySelectorAll('.filter-btn').forEach(b => b.addEventListener('click', (e) => { activeFilter = e.target.dataset.filter; renderCourses(); }));
+
+      const filtered = activeFilter === 'All' ? COURSES : COURSES.filter(c => c.category === activeFilter);
+      cTot.textContent = String(filtered.length).padStart(2, '0');
+      
+      fCarousel.innerHTML = filtered.map(c => {
+        const grad = getGrad(c.category);
+        const courseData = encodeURIComponent(JSON.stringify(c));
+        return `
+        <div class="featured-card snap-start rounded-3xl overflow-hidden shadow-lux flex flex-col justify-between group cursor-pointer border" onclick="openCourse('${courseData}')">
+          <div class="h-48 w-full ${grad} relative flex items-center justify-center overflow-hidden">
+            <svg class="w-24 h-24 opacity-20 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253"></path></svg>
+            <div class="absolute top-4 left-4 right-4 flex justify-between z-10"><span class="px-3 py-1 rounded-full bg-black/40 text-xs font-bold text-white">${c.category}</span>${c.tag?`<span class="px-3 py-1 rounded-full bg-goldMetal text-cyanAbyss text-[10px] uppercase font-black">${c.tag}</span>`:''}</div>
+          </div>
+          <div class="p-6 relative bg-[#0f172a] flex-1 flex flex-col justify-between">
+            <div><h3 class="text-xl font-extrabold text-white mb-2 line-clamp-1">${c.name}</h3><p class="text-sm text-[var(--text-secondary)] line-clamp-2">${c.syllabus[0]}</p></div>
+            <div class="absolute bottom-6 right-6 w-10 h-10 rounded-full bg-white text-black flex items-center justify-center group-hover:scale-110 transition"><svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M14 5l7 7m0 0l-7 7m7-7H3"></path></svg></div>
+          </div>
+        </div>`;
+      }).join('');
+      fCarousel.scrollLeft = 0; updateIdx();
+    }
+    
+    function updateIdx() {
+      const cards = fCarousel.querySelectorAll('.featured-card'); if(!cards.length) return;
+      const cardW = cards[0].offsetWidth + 24; let idx = Math.round(fCarousel.scrollLeft / cardW) + 1;
+      if(idx > cards.length) idx = cards.length; if(idx < 1) idx = 1;
+      cCur.textContent = String(idx).padStart(2, '0');
+    }
+    document.getElementById('carouselNextBtn').onclick = () => { const cards = fCarousel.querySelectorAll('.featured-card'); if(cards.length) fCarousel.scrollBy({left: cards[0].offsetWidth + 24, behavior: 'smooth'}); };
+    document.getElementById('carouselPrevBtn').onclick = () => { const cards = fCarousel.querySelectorAll('.featured-card'); if(cards.length) fCarousel.scrollBy({left: -(cards[0].offsetWidth + 24), behavior: 'smooth'}); };
+    fCarousel.onscroll = () => { clearTimeout(fCarousel.st); fCarousel.st = setTimeout(updateIdx, 50); };
+
+    function openCourse(dataString) {
+      const c = JSON.parse(decodeURIComponent(dataString));
+      document.getElementById('drawerCourseTag').textContent = `${c.category} · ${c.level}`;
+      document.getElementById('drawerCourseTitle').textContent = c.name;
+      document.getElementById('drawerCourseFee').textContent = `Fee: ${c.fee}`;
+      document.getElementById('drawerCoursePoints').innerHTML = c.syllabus.map(p => `<li>${p}</li>`).join('');
+      document.getElementById('enrollDrawer').classList.remove('hidden');
+    }
+    document.getElementById('closeDrawerBtn').onclick = () => document.getElementById('enrollDrawer').classList.add('hidden');
+
+    // PORTALS
+    function syncPortal() {
+      document.getElementById('studentGreeting').textContent = `Student: ${academyPortal.studentName}`;
+      document.getElementById('stAttendedVal').textContent = `${academyPortal.attended} / ${academyPortal.total}`;
+      document.getElementById('stMinutesVal').textContent = `${academyPortal.minutes} min`;
+      document.getElementById('stMarksVal').textContent = academyPortal.marks;
+      document.getElementById('stResultVal').textContent = academyPortal.result;
+      document.getElementById('studentCourseList').innerHTML = academyPortal.courses.map(c => `<li class="p-2 bg-[var(--bg-tint)] rounded">${c}</li>`).join('');
+      document.getElementById('studentFilesList').innerHTML = academyPortal.files.map(f => `<div class="p-2 bg-[var(--bg-tint)] rounded">${f.name}</div>`).join('');
+      document.getElementById('studentNoticeList').innerHTML = academyPortal.notices.map(n => `<div class="p-2 bg-[var(--bg-tint)] rounded mb-2"><b>${n.head}</b>: ${n.text}</div>`).join('');
+    }
+
+    document.querySelectorAll('.role-switch-btn').forEach(b => {
+      b.onclick = () => {
+        const r = b.dataset.roleTab;
+        if(r === 'admin' && prompt("Admin Password:") !== ADMIN_PASSWORD) return alert("Wrong Pass!");
+        ['student','teacher','admin'].forEach(x => document.getElementById(`panel${x.charAt(0).toUpperCase()+x.slice(1)}`).classList.add('hidden'));
+        document.getElementById(`panel${r.charAt(0).toUpperCase()+r.slice(1)}`).classList.remove('hidden');
+        document.querySelectorAll('.role-switch-btn').forEach(x => x.className = 'role-switch-btn px-4 py-2 rounded-full tint-surface border text-xs font-semibold');
+        b.className = 'role-switch-btn px-4 py-2 rounded-full bg-cyanBright text-cyanAbyss text-xs font-bold';
+      };
+    });
+
+    document.getElementById('studentAuthForm').onsubmit = (e) => { e.preventDefault(); academyPortal.studentName = document.getElementById('studentRegisterInput').value; syncPortal(); saveData(); };
+    document.getElementById('stAddMinutesBtn').onclick = () => { academyPortal.minutes += 15; syncPortal(); saveData(); };
+
+    let jEmbed = false;
+    document.getElementById('toggleLiveJitsiBtn').onclick = () => {
+      jEmbed = !jEmbed;
+      document.getElementById('liveJitsiBox').innerHTML = jEmbed ? `<iframe src="https://meet.jit.si/AlAzmiQuranAcademyClassroom" class="w-full h-64 rounded-xl border"></iframe>` : `<p class="text-sm font-bold">Ready</p>`;
+      document.getElementById('toggleLiveJitsiBtn').textContent = jEmbed ? 'Leave' : 'Join';
+    };
+
+    document.getElementById('adminCourseForm').onsubmit = (e) => {
+      e.preventDefault();
+      COURSES.push({ name: document.getElementById('admCourseName').value, category: 'Fiqh', level: 'All', timing: document.getElementById('admCourseTiming').value, fee: document.getElementById('admCourseFee').value, tag: 'New', syllabus: ['Admin added'] });
+      renderCourses(); saveData(); document.getElementById('admCourseStatus').textContent = 'Added!'; e.target.reset();
+    };
+
+    // INIT (TRY-CATCH TO PREVENT TOTAL CRASH)
+    window.addEventListener('load', () => {
+      try {
+        const observer = new IntersectionObserver((entries) => {
+          entries.forEach(entry => { if (entry.isIntersecting) entry.target.classList.add('visible'); });
+        }, { threshold: 0.1 });
+        document.querySelectorAll('.reveal-section').forEach(sec => observer.observe(sec));
+
+        loadData();
+        renderHadith();
+        renderTeachers();
+        renderCourses();
+        syncPortal();
+        startCanvas();
+        runCeremony();
+        animateCounters();
+        document.getElementById('footerYear').textContent = new Date().getFullYear();
+      } catch (error) {
+        console.error("Initialization error:", error);
+        // Fallback: Force show sections if something fails
+        document.querySelectorAll('.reveal-section').forEach(sec => sec.classList.add('visible'));
+        document.getElementById('openingCeremonyOverlay').classList.add('hidden');
+      }
+    });
+  </script>
+</body>
+</html>
